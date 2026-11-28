@@ -284,3 +284,53 @@ Notes:
 1. Copy an album block in `albums-data.js` and give it a new key.
 2. Create `albums/<newkey>.txt`.
 3. Link to `album.html?id=<newkey>` from `albumes.html`.
+
+### Photos and the lightbox
+
+Photos live in `images/gallery/<key>/` and are listed in the album's `gallery` array, in display order:
+
+```js
+gallery: [
+  { src: './images/gallery/carlos/centro-800.jpg',
+    full: './images/gallery/carlos/centro-2400.jpg',
+    width: 800, height: 432,
+    alt: 'Paisaje de desierto al atardecer...' },
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `src` | Image shown in the gallery grid (`-800.jpg`) |
+| `full` | Large image opened in the lightbox (`-2400.jpg`). Leave it out if the original is small; `src` is then used |
+| `width`, `height` | Pixel size of the grid image. They keep the layout from jumping while photos load |
+| `alt` | Describes the photo. Also shown as the lightbox caption |
+
+Clicking a photo opens it in a modal window built with the native `<dialog>` element (no library):
+- arrows on both sides, plus `←` / `→` keys, cycle through the album (it wraps around);
+- `Home` / `End` jump to the first / last photo;
+- `Esc`, the `×` button or a click on the dark backdrop closes it, returning focus to the photo you clicked;
+- on touch screens you can swipe left/right;
+- only the grid images load with the page; the large ones load when the lightbox opens (one ahead/behind preloaded).
+
+### Rebuilding the images
+
+`tools/optimize-images.py` builds every image from the originals. Edit the `COVERS` / `GALLERY` lists at the top
+(source file, output name, alt text, optional crop), then:
+
+```
+pip install pillow pillow-heif
+python tools/optimize-images.py
+```
+
+It writes:
+
+| Output | Size |
+|---|---|
+| `images/<cover>.jpg` | 1200 px on the long side, quality 82 |
+| `images/gallery/<key>/<slug>-800.jpg` | gallery grid, 800 px, quality 78 |
+| `images/gallery/<key>/<slug>-2400.jpg` | lightbox, 2400 px, quality ≤78 (never upscaled) |
+
+Photos whose source is 800 px or smaller get a single `<slug>.jpg`. CMYK TIFFs are converted to RGB, Adobe RGB
+JPEG/HEIC to sRGB, greyscale is kept. Files no longer listed are deleted from `images/gallery/`.
+Originals are read from `../temporary/fotos/<Album>/` (and `../temporary/fotos/logos/` for covers); they are not
+part of the repository.

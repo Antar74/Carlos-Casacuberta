@@ -748,12 +748,6 @@ body.loaded .loading-indicator {
   background: rgba(8, 101, 146, 0.85);
 }
 
-.photo-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .press-list {
   list-style: none;
   display: flex;
@@ -1088,4 +1082,175 @@ body.loaded .loading-indicator {
 
 .credits-song-body .credits-block {
   margin-bottom: 0.75rem;
+}
+
+/* ==========================================================
+   Photo gallery: clickable tiles + lightbox (native <dialog>)
+   ========================================================== */
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.photo-open:hover,
+.photo-open:focus-visible {
+  opacity: 0.85;
+}
+
+.photo-open:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.photo-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html.lb-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  /* margin auto re-centres the dialog: the global `* { margin: 0 }` reset disables it */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: visible;
+  color: var(--text-primary);
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.lb-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 94vw;
+  border: var(--border-width) solid var(--border-color);
+  background: rgba(8, 101, 146, 0.85);
+  padding: 8px;
+  line-height: 0;
+  touch-action: pan-y;
+}
+
+.lb-img {
+  display: block;
+  max-width: calc(94vw - 20px);
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lb-nav,
+.lb-close {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--border-width) solid var(--border-color);
+  background: rgba(8, 101, 146, 0.7);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.lb-nav:hover,
+.lb-nav:focus-visible,
+.lb-close:hover,
+.lb-close:focus-visible {
+  opacity: 1;
+  background: rgba(8, 101, 146, 0.95);
+}
+
+.lb-nav:focus-visible,
+.lb-close:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.lb-prev,
+.lb-next {
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  font-size: 1.75rem;
+}
+
+.lb-prev {
+  left: 8px;
+}
+
+.lb-next {
+  left: auto;
+  right: 8px;
+}
+
+.lb-close {
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+}
+
+.lb-caption {
+  max-width: 94vw;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+.lb-count {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .lb-prev,
+  .lb-next {
+    width: 36px;
+    height: 36px;
+    margin-top: -18px;
+    font-size: 1.25rem;
+  }
+
+  .lb-img {
+    max-height: 70vh;
+  }
+
+  .lb-close {
+    top: 6px;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-open,
+  .lb-nav,
+  .lb-close {
+    transition: none;
+  }
 }

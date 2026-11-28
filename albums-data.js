@@ -20,7 +20,10 @@
 //              - Delete the line to hide the section.
 // - videos   : [{ title, youtubeId }]. Empty youtubeId shows "Video próximamente".
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
-// - gallery  : [{ src, width, height, alt }] related photos. width/height are the image's real pixel size
+// - gallery  : [{ src, full, width, height, alt }] related photos, in display order.
+//              src   = grid image (images/gallery/<key>/<slug>-800.jpg)
+//              full  = large image shown in the lightbox (<slug>-2400.jpg); omit if there is no bigger version
+//              width/height are the image's real pixel size
 //              (they keep the layout from jumping while photos load). Put web-sized JPGs in
 //              images/gallery/<key>/ (about 1600 px on the long side). Empty array or no line hides the section.
 // - press    : [{ title, outlet, url }]. url '#' = placeholder. Empty array or no line hides the section.
@@ -31,7 +34,7 @@ window.albumsData = {
   interbalnearia: {
     title: 'Interbalnearia',
     year: 2026,
-    cover: './images/carlos-interbalnearia.png',
+    cover: './images/carlos-interbalnearia.jpg',
     bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=3655840525/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://littlebutterflyrecords.bandcamp.com/album/interbalnearia">Interbalnearia by Carlos Casacuberta</a></iframe>',
 
     videos: [
@@ -40,9 +43,9 @@ window.albumsData = {
     ],
 
     gallery: [
-      { src: './images/gallery/interbalnearia/carlos008.jpg', width: 1067, height: 1600, alt: 'Ruta entre árboles al atardecer, imagen difuminada' },
-      { src: './images/gallery/interbalnearia/luna-farolas.jpg', width: 1600, height: 1067, alt: 'Luna llena entre faroles de alumbrado público' },
-      { src: './images/gallery/interbalnearia/luna-rocas.jpg', width: 1600, height: 1067, alt: 'Luna anaranjada sobre rocas y pasto' }
+      { src: './images/gallery/interbalnearia/entrada-autopista-800.jpg', full: './images/gallery/interbalnearia/entrada-autopista-2400.jpg', width: 800, height: 348, alt: 'La autopista iluminada entre árboles, detalle panorámico' },
+      { src: './images/gallery/interbalnearia/luna-farolas-800.jpg', full: './images/gallery/interbalnearia/luna-farolas-2400.jpg', width: 800, height: 533, alt: 'Luna llena entre faroles de alumbrado público' },
+      { src: './images/gallery/interbalnearia/luna-rocas-800.jpg', full: './images/gallery/interbalnearia/luna-rocas-2400.jpg', width: 800, height: 533, alt: 'Luna anaranjada sobre rocas y pasto' }
     ],
 
     press: [
@@ -56,7 +59,7 @@ window.albumsData = {
   naturaleza: {
     title: 'Naturaleza',
     year: 2013,
-    cover: './images/carlos-naturaleza.png',
+    cover: './images/carlos-naturaleza.jpg',
     bandcamp: '',
 
     videos: [
@@ -66,11 +69,10 @@ window.albumsData = {
     ],
 
     gallery: [
-      { src: './images/gallery/naturaleza/acuario-celular.jpg', width: 1591, height: 1600, alt: 'Persona con sombrero fotografiando con un celular frente a un acuario de peces' },
-      { src: './images/gallery/naturaleza/ventanas.jpg', width: 1600, height: 1600, alt: 'Fachada blanca con filas de ventanas pequeñas y árboles abajo' },
+      { src: './images/gallery/naturaleza/acuario-celular-800.jpg', full: './images/gallery/naturaleza/acuario-celular-2400.jpg', width: 796, height: 800, alt: 'Persona con sombrero fotografiando con un celular frente a un acuario de peces' },
+      { src: './images/gallery/naturaleza/ventanas-800.jpg', full: './images/gallery/naturaleza/ventanas-2400.jpg', width: 800, height: 800, alt: 'Fachada blanca con filas de ventanas pequeñas y árboles abajo' },
       { src: './images/gallery/naturaleza/textura-1.jpg', width: 600, height: 600, alt: 'Textura de fibras en tonos cobre y verde azulado' },
-      { src: './images/gallery/naturaleza/textura-2.jpg', width: 600, height: 600, alt: 'Textura de fibras en rojo, verde y cobre' },
-      { src: './images/gallery/naturaleza/japon-tres.jpg', width: 1600, height: 533, alt: 'Tres fotos: persona frente a un acuario, fachada con ventanas y un pingüino' }
+      { src: './images/gallery/naturaleza/textura-2.jpg', width: 600, height: 600, alt: 'Textura de fibras en rojo, verde y cobre' }
     ],
 
     press: [
@@ -83,7 +85,7 @@ window.albumsData = {
   carlos: {
     title: ':Carlos',
     year: 2006,
-    cover: './images/carlos-carlos.png',
+    cover: './images/carlos-carlos.jpg',
     bandcamp: '',
 
     videos: [
@@ -91,16 +93,16 @@ window.albumsData = {
     ],
 
     gallery: [
-      { src: './images/gallery/carlos/centro.jpg', width: 1600, height: 863, alt: 'Paisaje de desierto al atardecer con la mitad de un rostro en primer plano' },
-      { src: './images/gallery/carlos/columpios.jpg', width: 1600, height: 801, alt: 'Persona de pie en un campo con niebla junto a unos columpios' },
-      { src: './images/gallery/carlos/banera.jpg', width: 1600, height: 800, alt: 'Cabeza asomando de una bañera con espuma, en blanco y negro' },
-      { src: './images/gallery/carlos/cerillito.jpg', width: 1600, height: 1600, alt: 'Reposera junto a una piscina con una cabeza asomando en el agua, en blanco y negro' },
-      { src: './images/gallery/carlos/ojito.jpg', width: 1600, height: 800, alt: 'Primer plano de un ojo sobre fondo negro' },
-      { src: './images/gallery/carlos/lentejin.jpg', width: 1600, height: 1600, alt: 'Primer plano de una nariz y una boca, en blanco y negro' },
-      { src: './images/gallery/carlos/foquitos.jpg', width: 1600, height: 820, alt: 'Guirnalda de lamparitas encendidas contra un cielo con nubes' },
-      { src: './images/gallery/carlos/transparencia.jpg', width: 1600, height: 1280, alt: 'Lamparita con filamento rojo sobre un cable, contra un cielo celeste' },
-      { src: './images/gallery/carlos/paisaje-anteojos.jpg', width: 1600, height: 819, alt: 'Paisaje verde difuminado con parte de unos anteojos a la derecha' },
-      { src: './images/gallery/carlos/paisaje-verde.jpg', width: 1600, height: 1305, alt: 'Paisaje verde y blanco difuminado' }
+      { src: './images/gallery/carlos/centro-800.jpg', full: './images/gallery/carlos/centro-2400.jpg', width: 800, height: 432, alt: 'Paisaje de desierto al atardecer con la mitad de un rostro en primer plano' },
+      { src: './images/gallery/carlos/columpios-800.jpg', full: './images/gallery/carlos/columpios-2400.jpg', width: 800, height: 400, alt: 'Persona de pie en un campo con niebla junto a unos columpios' },
+      { src: './images/gallery/carlos/banera-800.jpg', full: './images/gallery/carlos/banera-2400.jpg', width: 800, height: 400, alt: 'Cabeza asomando de una bañera con espuma, en blanco y negro' },
+      { src: './images/gallery/carlos/cerillito-800.jpg', full: './images/gallery/carlos/cerillito-2400.jpg', width: 800, height: 800, alt: 'Reposera junto a una piscina con una cabeza asomando en el agua, en blanco y negro' },
+      { src: './images/gallery/carlos/ojito-800.jpg', full: './images/gallery/carlos/ojito-2400.jpg', width: 800, height: 400, alt: 'Primer plano de un ojo sobre fondo negro' },
+      { src: './images/gallery/carlos/lentejin-800.jpg', full: './images/gallery/carlos/lentejin-2400.jpg', width: 800, height: 800, alt: 'Primer plano de una nariz y una boca, en blanco y negro' },
+      { src: './images/gallery/carlos/foquitos-800.jpg', full: './images/gallery/carlos/foquitos-2400.jpg', width: 800, height: 410, alt: 'Guirnalda de lamparitas encendidas contra un cielo con nubes' },
+      { src: './images/gallery/carlos/transparencia-800.jpg', full: './images/gallery/carlos/transparencia-2400.jpg', width: 800, height: 640, alt: 'Lamparita con filamento rojo sobre un cable, contra un cielo celeste' },
+      { src: './images/gallery/carlos/paisaje-anteojos-800.jpg', full: './images/gallery/carlos/paisaje-anteojos-2400.jpg', width: 800, height: 410, alt: 'Paisaje verde difuminado con parte de unos anteojos a la derecha' },
+      { src: './images/gallery/carlos/paisaje-verde-800.jpg', full: './images/gallery/carlos/paisaje-verde-2400.jpg', width: 800, height: 652, alt: 'Paisaje verde y blanco difuminado' }
     ],
 
     press: [
