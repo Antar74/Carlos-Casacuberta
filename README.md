@@ -1,2 +1,286 @@
-# Carlos Casacuberta
-sitio web personal
+# Modular Connected Gallery System
+
+A flexible gallery system where nodes (text or images) are connected by animated lines. Fully responsive and configurable.
+
+---
+
+## Quick Start
+
+1. Open `inicio.html` or `albumes.html` in a browser
+2. Edit the `window.galleryConfig` section in the HTML file
+3. Refresh to see changes
+
+---
+
+## Configuration Reference
+
+### Basic Structure
+
+```javascript
+window.galleryConfig = {
+  nodes: [...],        // Array of node definitions
+  connections: null,   // null = auto, or array of explicit connections
+  layout: null        // null = auto, or array of explicit positions
+};
+```
+
+---
+
+## 1. NODES
+
+Define each node with `type`, content/source, and a unique `id`.
+
+### Text Node
+```javascript
+{ type: 'text', content: 'Your text here', id: 'node-0' }
+```
+
+### Image Node
+```javascript
+{ type: 'image', src: 'https://example.com/image.jpg', alt: 'Image description', id: 'node-1' }
+```
+
+### Complete Example
+```javascript
+nodes: [
+  { type: 'text',   content: ':carlos 2006',           id: 'node-0' },
+  { type: 'image',  src: 'http://example.com/img1.jpg', alt: 'carlos 2006',   id: 'node-1' },
+  { type: 'image',  src: 'http://example.com/img2.jpg', alt: 'Naturaleza 2013', id: 'node-2' },
+  { type: 'text',   content: 'Naturaleza 2013',        id: 'node-3' }
+]
+```
+
+---
+
+## 2. CONNECTIONS
+
+Define how nodes are connected. Two modes:
+
+### Mode A: Automatic (Recommended)
+```javascript
+connections: null
+```
+Automatically connects:
+- Text ↔ Image pairs
+- Image → Image sequentially
+
+### Mode B: Explicit
+```javascript
+connections: [
+  { from: 'node-0', to: 'node-1' },
+  { from: 'node-1', to: 'node-2' },
+  { from: 'node-2', to: 'node-3' }
+]
+```
+Connect any node to any other node by referencing their `id`.
+
+### Connecting External Elements
+
+You can also connect elements outside the gallery (like navigation links) by using their HTML `id`:
+
+```javascript
+// First, add an id to the external element in HTML:
+// <a href="inicio.html" class="nav-link" id="nav-inicio">Inicio</a>
+
+connections: [
+  { from: 'nav-inicio', to: 'node-0', fromAnchor: 'right', toAnchor: 'left' }
+]
+```
+
+The system will first look for the ID within the gallery nodes, then fall back to `document.getElementById()`.
+
+### Connection Anchor Points
+
+Control where lines start and end on each node.
+
+**Available Anchors:**
+| Anchor | Position |
+|--------|----------|
+| `right` | Right edge middle (default) |
+| `left` | Left edge middle (default) |
+| `top` | Top edge middle |
+| `bottom` | Bottom edge middle |
+| `top-left` | Top-left corner |
+| `top-right` | Top-right corner |
+| `bottom-left` | Bottom-left corner |
+| `bottom-right` | Bottom-right corner |
+
+**Usage in Connections:**
+```javascript
+connections: [
+  { 
+    from: 'n0', 
+    to: 'n1',
+    fromAnchor: 'bottom',  // Line starts from bottom of 'n0'
+    toAnchor: 'top'       // Line ends at top of 'n1'
+  }
+]
+```
+
+**Usage in Nodes (default for all connections from this node):**
+```javascript
+nodes: [
+  { type: 'text', content: 'Bio', id: 'n1', lineAnchor: 'right' }
+]
+```
+
+**Priority:** `connection anchor` > `node lineAnchor` > `default`
+
+**Example: Hub layout with lines from center top:**
+```javascript
+nodes: [
+  { type: 'mixed', image: {...}, text: 'Carlos', id: 'n0' },
+  { type: 'text', content: 'Bio', id: 'n1' },
+  { type: 'text', content: 'Proyectos', id: 'n2' },
+  { type: 'text', content: 'Albumes', id: 'n3' },
+  { type: 'text', content: 'Arte', id: 'n4' }
+],
+connections: [
+  { from: 'n0', to: 'n1', fromAnchor: 'bottom', toAnchor: 'top' },
+  { from: 'n0', to: 'n2', fromAnchor: 'bottom', toAnchor: 'top' },
+  { from: 'n0', to: 'n3', fromAnchor: 'bottom', toAnchor: 'top' },
+  { from: 'n0', to: 'n4', fromAnchor: 'bottom', toAnchor: 'top' }
+]
+```
+
+---
+
+## 3. LAYOUT
+
+Define grid positions for nodes. Two modes:
+
+### Mode A: Automatic (Recommended)
+```javascript
+layout: null
+```
+Automatically positions nodes in a staggered grid pattern.
+
+### Mode B: Explicit
+```javascript
+layout: [
+  { row: 1, col: 1, alignSelf: 'flex-start' },  // Top-left
+  { row: 1, col: 2, alignSelf: 'center' },       // Top-center
+  { row: 1, col: 3, alignSelf: 'flex-end' },       // Top-right
+  { row: 2, col: 2, alignSelf: 'center' }          // Bottom-center
+]
+```
+
+| Property | Values |
+|----------|--------|
+| `row` | 1, 2, 3... |
+| `col` | 1, 2, 3... |
+| `alignSelf` | `'flex-start'`, `'center'`, `'flex-end'`, `'stretch'` |
+
+---
+
+## Complete Example
+
+```javascript
+window.galleryConfig = {
+  nodes: [
+    { type: 'text',   content: ':carlos 2006',                    id: 'n0' },
+    { type: 'image',  src: 'http://example.com/photo1.jpg',       alt: 'Carlos 2006', id: 'n1' },
+    { type: 'text',   content: 'Naturaleza 2013',                 id: 'n2' },
+    { type: 'image',  src: 'http://example.com/photo2.jpg',       alt: 'Nature 2013',  id: 'n3' }
+  ],
+  connections: [
+    { from: 'n0', to: 'n1' },
+    { from: 'n1', to: 'n2' },
+    { from: 'n2', to: 'n3' }
+  ],
+  layout: [
+    { row: 1, col: 1, alignSelf: 'flex-start' },
+    { row: 1, col: 2, alignSelf: 'flex-start' },
+    { row: 2, col: 1, alignSelf: 'flex-end' },
+    { row: 2, col: 2, alignSelf: 'flex-end' }
+  ]
+};
+```
+
+---
+
+## Node Properties Reference
+
+| Property | Required | Description |
+|----------|----------|-------------|
+| `type` | Yes | `'text'` or `'image'` |
+| `id` | Yes | Unique identifier (used for connections) |
+| `content` | For text | The text to display |
+| `src` | For images | Image URL |
+| `alt` | For images | Image alt text |
+
+---
+
+## Tips
+
+1. **Start Simple**: Use `connections: null` and `layout: null` for automatic behavior
+2. **ID Naming**: Use simple IDs like `n0`, `n1`, `n2` or `node-0`, `node-1`
+3. **Images**: Use absolute URLs (start with `http://` or `https://`)
+4. **Testing**: Make small changes and refresh to see results
+
+---
+
+## File Structure
+
+```
+DEV/
+├── inicio.html      # Main page (edit this for content)
+├── albumes.html     # Alternative page
+├── script.js        # Gallery logic (no need to edit)
+├── styles.css       # Styling (no need to edit)
+└── backup/          # Original files (backup)
+```
+
+---
+
+## Responsive Behavior
+
+| Screen Size | Columns |
+|-------------|---------|
+| Large (1200px+) | 3 columns |
+| Medium (768-1199px) | 2 columns |
+| Small (<768px) | 1 column |
+
+---
+
+*Last updated: March 2026*
+
+## Album pages (album.html)
+
+Each album page is built from two places:
+
+| What | Where |
+|---|---|
+| Title, year, cover, Bandcamp embed, videos, photos, press | `albums-data.js` (one independent block per album) |
+| Track list, credits and any long text | `albums/<key>.txt`, e.g. `albums/carlos.txt` |
+
+The page for an album is `album.html?id=<key>`. Keys today: `interbalnearia`, `naturaleza`, `carlos`.
+
+### Editing the text file
+
+Open `albums/<key>.txt`, paste your text as-is (no quotes, no escaping), save it as **UTF-8**.
+It appears in the "Créditos" section. The structure is detected automatically:
+
+| In the text file | Result on the page |
+|---|---|
+| A blank line | New paragraph |
+| A line break inside a paragraph | Kept as a line break |
+| `Lista de temas:` alone on a line (or `# Lista de temas`) | Bold heading |
+| Lines starting `1.`, `2.`, ... | Numbered list |
+| `Batería: Pepe Canedo` | Label in bold |
+| A title line followed only by `Label: value` lines (e.g. `Donde nunca voy` then its musician lines) | Collapsible box, closed by default |
+| Anything else (`Producido por ...`) | Plain text |
+
+Notes:
+- Use one blank line between blocks. A heading directly above a block of lines applies to that block.
+- A line like `excepto` or `Errantes: ...` inside a block stays in that block.
+- If a file is missing, the section shows "Texto no disponible." and the rest of the page still works. If the file is empty, the section is not shown.
+- HTML is never interpreted: `<b>` in the file is displayed literally.
+- GitHub Pages may take a few minutes to show an edited file.
+- Optional in `albums-data.js`: `textFile: 'other/path.txt'` to use a different file, `textFile: false` to hide the section, or a short `text: ['paragraph']` array to show a short intro beside the cover.
+
+### Adding an album
+
+1. Copy an album block in `albums-data.js` and give it a new key.
+2. Create `albums/<newkey>.txt`.
+3. Link to `album.html?id=<newkey>` from `albumes.html`.

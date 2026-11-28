@@ -54,6 +54,93 @@
     };
   }
 
+  // ---- Plain-text credits parser -------------------------------------------
+  // Turns the contents of albums/<id>.txt into DOM nodes (textContent only, never
+  // innerHTML). Structure is auto-detected:
+  //   - blank line                        -> new block
+  //   - "Something:" alone on a line      -> heading        ("# Something" also works)
+  //   - lines starting "1." "2." ...      -> numbered list
+  //   - "Title" + only "Label: value"     -> collapsible block (e.g. per-song musicians)
+  //     lines under it
+  //   - "Label: value"                    -> label in bold
+  //   - anything else                     -> plain text, line breaks kept
+  const NUM_RE = /^\s*(\d+)[.)]\s+(.*\S)\s*$/;
+  const CREDIT_RE = /^([^:]+?):\s+(\S.*)$/;
+
+  function isNumbered(line) { return NUM_RE.test(line); }
+  function isCredit(line) { return CREDIT_RE.test(line); }
+  function headingText(line) {
+    const t = line.trim();
+    if (/^#+\s+\S/.test(t)) return t.replace(/^#+\s+/, '').replace(/:\s*$/, '');
+    if (/^[^:]+:$/.test(t) && !isNumbered(t)) return t.slice(0, -1).trim();
+    return null;
+  }
+
+  function appendCreditLine(parent, line) {
+    const m = CREDIT_RE.exec(line);
+    if (m) {
+      parent.appendChild(el('strong', 'credit-label', m[1].trim() + ':'));
+      parent.appendChild(document.createTextNode(' ' + m[2].trim()));
+    } else {
+      parent.appendChild(document.createTextNode(line.trim()));
+    }
+  }
+
+  function linesBlock(lines) {
+    const p = el('p', 'credits-block');
+    lines.forEach((line, i) => {
+      if (i) p.appendChild(document.createElement('br'));
+      appendCreditLine(p, line);
+    });
+    return p;
+  }
+
+  function renderBlock(lines, out) {
+    if (!lines.length) return;
+
+    // Heading followed by more lines in the same block
+    const h = headingText(lines[0]);
+    if (h !== null) {
+      out.appendChild(el('h3', 'credits-heading', h));
+      renderBlock(lines.slice(1), out);
+      return;
+    }
+
+    // Numbered list
+    if (lines.every(isNumbered)) {
+      const ol = el('ol', 'credits-list');
+      const first = parseInt(NUM_RE.exec(lines[0])[1], 10);
+      if (first !== 1) ol.start = first;
+      lines.forEach(line => ol.appendChild(el('li', '', NUM_RE.exec(line)[2])));
+      out.appendChild(ol);
+      return;
+    }
+
+    // Title line + "Label: value" lines -> collapsible
+    if (lines.length > 1 && !isCredit(lines[0]) && !isNumbered(lines[0]) &&
+        lines.slice(1).every(isCredit)) {
+      const details = el('details', 'credits-song');
+      details.appendChild(el('summary', '', lines[0].trim()));
+      const body = el('div', 'credits-song-body');
+      body.appendChild(linesBlock(lines.slice(1)));
+      details.appendChild(body);
+      out.appendChild(details);
+      return;
+    }
+
+    out.appendChild(linesBlock(lines));
+  }
+
+  function parseCredits(text) {
+    const out = document.createDocumentFragment();
+    const clean = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    clean.split(/\n[ \t]*(?:\n[ \t]*)+/).forEach(block => {
+      const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+      renderBlock(lines, out);
+    });
+    return out;
+  }
+
   if (!album) {
     document.title = 'CARLOS / ÁLBUM NO ENCONTRADO';
     const box = el('section', 'album-section album-notfound');
@@ -94,13 +181,18 @@
   side.appendChild(titleBox);
   side.appendChild(coverBox);
 
-  const textCol = el('div', 'album-text');
-  (Array.isArray(album.text) ? album.text : [album.text || '']).forEach(p => {
-    if (p) textCol.appendChild(el('p', 'album-paragraph', p));
-  });
-
   hero.appendChild(side);
-  hero.appendChild(textCol);
+
+  // Optional short intro text kept in albums-data.js (`text`). Not required:
+  // the long text and credits come from albums/<id>.txt (see "Créditos" below).
+  const intro = (Array.isArray(album.text) ? album.text : [album.text || '']).filter(Boolean);
+  if (intro.length) {
+    const textCol = el('div', 'album-text');
+    intro.forEach(p => textCol.appendChild(el('p', 'album-paragraph', p)));
+    hero.appendChild(textCol);
+  } else {
+    hero.classList.add('album-hero-solo'); // no intro text: single column
+  }
   root.appendChild(hero);
 
   connectHero();
@@ -179,6 +271,33 @@
     }
     s.appendChild(frame);
     root.appendChild(s);
+  }
+
+  // Créditos: text loaded from albums/<id>.txt (or album.textFile). The section is
+  // created here so it keeps its place in the page, and filled in when the file
+  // arrives. If the file is empty it is removed; if it fails, a short note is shown.
+  if (album.textFile !== false) {
+    const s = section('Créditos', 'album-credits');
+    s.hidden = true;
+    root.appendChild(s);
+
+    const file = typeof album.textFile === 'string' ? album.textFile : `albums/${id}.txt`;
+    fetch(file, { cache: 'no-cache' })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .then(text => {
+        if (!text.trim()) { s.remove(); return; }
+        const body = el('div', 'credits-body');
+        body.appendChild(parseCredits(text));
+        s.appendChild(body);
+        s.hidden = false;
+      })
+      .catch(() => {
+        s.appendChild(el('p', 'credits-block credits-missing', 'Texto no disponible.'));
+        s.hidden = false;
+      });
   }
 
   // Videos
