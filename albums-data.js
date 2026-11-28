@@ -89,7 +89,9 @@ window.albumsData = {
     bandcamp: '',
 
     videos: [
-      { title: ':Carlos - video 1', youtubeId: '' }
+      { title: 'Donde nunca voy', youtubeId: 'dE7K1nbjLi0' },
+      { title: 'La primera vez', youtubeId: 'hJSAHGwRlNQ' },
+      { title: 'Estrella fugaz', youtubeId: 'fHIXkFTIP58' }
     ],
 
     gallery: [
