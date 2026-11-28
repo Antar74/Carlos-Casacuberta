@@ -20,7 +20,9 @@
 //              - Delete the line to hide the section.
 // - videos   : [{ title, youtubeId }]. Empty youtubeId shows "Video próximamente".
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
-// - gallery  : [{ src, alt }] related photos. Empty array or no line hides the section.
+// - gallery  : [{ src, width, height, alt }] related photos. width/height are the image's real pixel size
+//              (they keep the layout from jumping while photos load). Put web-sized JPGs in
+//              images/gallery/<key>/ (about 1600 px on the long side). Empty array or no line hides the section.
 // - press    : [{ title, outlet, url }]. url '#' = placeholder. Empty array or no line hides the section.
 
 window.albumsData = {
@@ -38,9 +40,9 @@ window.albumsData = {
     ],
 
     gallery: [
-      { src: './images/carlos-retrato.png', alt: 'Carlos Casacuberta, retrato' },
-      { src: './images/carlos-naturaleza.png', alt: 'Naturaleza (2013)' },
-      { src: './images/carlos-carlos.png', alt: ':Carlos (2006)' }
+      { src: './images/gallery/interbalnearia/carlos008.jpg', width: 1067, height: 1600, alt: 'Ruta entre árboles al atardecer, imagen difuminada' },
+      { src: './images/gallery/interbalnearia/luna-farolas.jpg', width: 1600, height: 1067, alt: 'Luna llena entre faroles de alumbrado público' },
+      { src: './images/gallery/interbalnearia/luna-rocas.jpg', width: 1600, height: 1067, alt: 'Luna anaranjada sobre rocas y pasto' }
     ],
 
     press: [
@@ -64,9 +66,11 @@ window.albumsData = {
     ],
 
     gallery: [
-      { src: './images/carlos-retrato.png', alt: 'Carlos Casacuberta, retrato' },
-      { src: './images/carlos-interbalnearia.png', alt: 'Interbalnearia (2026)' },
-      { src: './images/carlos-carlos.png', alt: ':Carlos (2006)' }
+      { src: './images/gallery/naturaleza/acuario-celular.jpg', width: 1591, height: 1600, alt: 'Persona con sombrero fotografiando con un celular frente a un acuario de peces' },
+      { src: './images/gallery/naturaleza/ventanas.jpg', width: 1600, height: 1600, alt: 'Fachada blanca con filas de ventanas pequeñas y árboles abajo' },
+      { src: './images/gallery/naturaleza/textura-1.jpg', width: 600, height: 600, alt: 'Textura de fibras en tonos cobre y verde azulado' },
+      { src: './images/gallery/naturaleza/textura-2.jpg', width: 600, height: 600, alt: 'Textura de fibras en rojo, verde y cobre' },
+      { src: './images/gallery/naturaleza/japon-tres.jpg', width: 1600, height: 533, alt: 'Tres fotos: persona frente a un acuario, fachada con ventanas y un pingüino' }
     ],
 
     press: [
@@ -87,9 +91,16 @@ window.albumsData = {
     ],
 
     gallery: [
-      { src: './images/carlos-retrato.png', alt: 'Carlos Casacuberta, retrato' },
-      { src: './images/carlos-interbalnearia.png', alt: 'Interbalnearia (2026)' },
-      { src: './images/carlos-naturaleza.png', alt: 'Naturaleza (2013)' }
+      { src: './images/gallery/carlos/centro.jpg', width: 1600, height: 863, alt: 'Paisaje de desierto al atardecer con la mitad de un rostro en primer plano' },
+      { src: './images/gallery/carlos/columpios.jpg', width: 1600, height: 801, alt: 'Persona de pie en un campo con niebla junto a unos columpios' },
+      { src: './images/gallery/carlos/banera.jpg', width: 1600, height: 800, alt: 'Cabeza asomando de una bañera con espuma, en blanco y negro' },
+      { src: './images/gallery/carlos/cerillito.jpg', width: 1600, height: 1600, alt: 'Reposera junto a una piscina con una cabeza asomando en el agua, en blanco y negro' },
+      { src: './images/gallery/carlos/ojito.jpg', width: 1600, height: 800, alt: 'Primer plano de un ojo sobre fondo negro' },
+      { src: './images/gallery/carlos/lentejin.jpg', width: 1600, height: 1600, alt: 'Primer plano de una nariz y una boca, en blanco y negro' },
+      { src: './images/gallery/carlos/foquitos.jpg', width: 1600, height: 820, alt: 'Guirnalda de lamparitas encendidas contra un cielo con nubes' },
+      { src: './images/gallery/carlos/transparencia.jpg', width: 1600, height: 1280, alt: 'Lamparita con filamento rojo sobre un cable, contra un cielo celeste' },
+      { src: './images/gallery/carlos/paisaje-anteojos.jpg', width: 1600, height: 819, alt: 'Paisaje verde difuminado con parte de unos anteojos a la derecha' },
+      { src: './images/gallery/carlos/paisaje-verde.jpg', width: 1600, height: 1305, alt: 'Paisaje verde y blanco difuminado' }
     ],
 
     press: [

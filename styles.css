@@ -731,13 +731,18 @@ body.loaded .loading-indicator {
   opacity: 0.8;
 }
 
+/* Photos keep their own proportions (portrait, square, panoramic): a column
+   layout, no cropping. */
 .photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.5rem;
+  column-width: 260px;
+  column-gap: 1.5rem;
 }
 
 .photo-item {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 1.5rem;
+  break-inside: avoid;
   border: var(--border-width) solid var(--border-color);
   padding: 8px;
   background: rgba(8, 101, 146, 0.85);
@@ -746,8 +751,7 @@ body.loaded .loading-indicator {
 .photo-item img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
 }
 
 .press-list {

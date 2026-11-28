@@ -334,6 +334,11 @@
       const img = el('img');
       img.src = photo.src;
       img.alt = photo.alt || '';
+      // width/height reserve the right amount of space before the file loads
+      if (photo.width > 0 && photo.height > 0) {
+        img.width = photo.width;
+        img.height = photo.height;
+      }
       img.loading = 'lazy';
       img.decoding = 'async';
       box.appendChild(img);
