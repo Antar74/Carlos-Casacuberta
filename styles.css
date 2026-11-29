@@ -756,9 +756,8 @@ body.loaded .loading-indicator {
 
 .press-item {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  flex-direction: column;
+  gap: 0.35rem;
   padding: 0.9rem 0;
   border-bottom: var(--border-width) solid var(--border-color);
 }

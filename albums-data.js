@@ -26,7 +26,10 @@
 //              width/height are the image's real pixel size
 //              (they keep the layout from jumping while photos load). Put web-sized JPGs in
 //              images/gallery/<key>/ (about 1600 px on the long side). Empty array or no line hides the section.
-// - press    : [{ title, outlet, url }]. url '#' = placeholder. Empty array or no line hides the section.
+// - press    : [{ title, author, outlet, date, url }] press clips, newest first.
+//              url points to the clip in prensa/<key>/ (PDF or JPG); it opens in a new tab.
+//              author / outlet / date are optional and shown under the title.
+//              Empty array or no line hides the section.
 
 window.albumsData = {
 
@@ -49,9 +52,9 @@ window.albumsData = {
     ],
 
     press: [
-      { title: 'Interbalnearia: lorem ipsum dolor sit amet, consectetur adipiscing', outlet: 'Medio de prensa A', url: '#' },
-      { title: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem', outlet: 'Medio de prensa B', url: '#' },
-      { title: 'Neque porro quisquam est qui dolorem ipsum quia dolor', outlet: 'Medio de prensa C', url: '#' }
+      { title: 'Carlos Casacuberta: “El bufón es un personaje importante, porque es el único al que se le permite decir la verdad”', author: 'Federico Medina', outlet: 'la diaria', date: '30 de mayo de 2026', url: './prensa/interbalnearia/entrevista-la-diaria-2026.pdf' },
+      { title: 'Carlos Casacuberta trae su “Interbalnearia” al Planetario: “Le tengo mucha fe al sonido”', author: 'Gastón González Napoli', outlet: 'Latido Beat', date: '9 de septiembre de 2026', url: './prensa/interbalnearia/entrevista-latido-beat-2026.pdf' },
+      { title: 'Carlos Casacuberta: “Uno se pone al servicio de lo que cada canción pide y necesita”', author: 'Liber Aicardi', outlet: 'Metrónomo', url: './prensa/interbalnearia/entrevista-metronomo.pdf' }
     ]
   },
 
@@ -76,8 +79,9 @@ window.albumsData = {
     ],
 
     press: [
-      { title: 'Naturaleza: pellentesque habitant morbi tristique senectus', outlet: 'Medio de prensa D', url: '#' },
-      { title: 'Aenean fermentum, elit eget tincidunt condimentum eros ipsum', outlet: 'Medio de prensa E', url: '#' }
+      { title: 'El osito', outlet: 'Brecha', date: '13 de mayo de 2014', url: './prensa/naturaleza/critica-brecha-el-osito-2014.pdf' },
+      { title: 'Naturaleza', outlet: 'Zona de Obras', date: '5 de noviembre de 2013', url: './prensa/naturaleza/critica-zona-de-obras-2013.pdf' },
+      { title: 'Naturaleza', url: './prensa/naturaleza/critica-naturaleza.jpg' }
     ]
   },
 
@@ -108,10 +112,10 @@ window.albumsData = {
     ],
 
     press: [
-      { title: ':Carlos: curabitur pretium tincidunt lacus nulla gravida', outlet: 'Medio de prensa F', url: '#' },
-      { title: 'Maecenas fermentum consequat mi donec fermentum', outlet: 'Medio de prensa G', url: '#' },
-      { title: 'Aenean magna nisl, mollis quis, molestie eu', outlet: 'Medio de prensa H', url: '#' },
-      { title: 'Vivamus facilisis diam at odio mauris dictum', outlet: 'Medio de prensa I', url: '#' }
+      { title: 'El borde mínimo de la canción', author: 'Gabriel Peveroni', outlet: 'Ocio / Caras y Caretas', date: '15 de julio de 2005', url: './prensa/carlos/critica-peveroni-2005.jpg' },
+      { title: 'Con la guitarra y el sampler al hombro', author: 'Roy Berocay', outlet: 'Búsqueda', date: '7 de julio de 2005', url: './prensa/carlos/entrevista-busqueda-2005.jpg' },
+      { title: 'Tecnolírico', author: 'Guilherme de Alencar Pinto', outlet: 'Brecha', date: '2005', url: './prensa/carlos/nota-alencar-pinto-brecha-2005.pdf' },
+      { title: '20 en 10 palabras', author: 'Victoria Melián', outlet: 'elObservador', date: '8 de mayo de 2005', url: './prensa/carlos/contratapa-el-observador-2005.pdf' }
     ]
   }
 

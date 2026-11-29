@@ -511,7 +511,8 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       li.appendChild(a);
-      if (item.outlet) li.appendChild(el('span', 'press-outlet', item.outlet));
+      const meta = [item.outlet, item.author, item.date].filter(Boolean).join(' · ');
+      if (meta) li.appendChild(el('span', 'press-outlet', meta));
       list.appendChild(li);
     });
     s.appendChild(list);

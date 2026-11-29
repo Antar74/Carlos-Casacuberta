@@ -334,3 +334,29 @@ Photos whose source is 800 px or smaller get a single `<slug>.jpg`. CMYK TIFFs a
 JPEG/HEIC to sRGB, greyscale is kept. Files no longer listed are deleted from `images/gallery/`.
 Originals are read from `../temporary/fotos/<Album>/` (and `../temporary/fotos/logos/` for covers); they are not
 part of the repository.
+
+### Press clips
+
+Each album's `press` array lists its reviews and interviews, newest first:
+
+```js
+press: [
+  { title: 'El borde mínimo de la canción',
+    author: 'Gabriel Peveroni',
+    outlet: 'Ocio / Caras y Caretas',
+    date: '15 de julio de 2005',
+    url: './prensa/carlos/critica-peveroni-2005.jpg' },
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `title` | Headline of the article, as printed |
+| `author` | Byline. Leave it out when the piece is credited to the publication |
+| `outlet` | Newspaper / magazine / site |
+| `date` | Publication date as text (`'2005'` is fine when only the year is known) |
+| `url` | The clip itself, stored in `prensa/<key>/`; opens in a new tab |
+
+`outlet`, `author` and `date` are optional and shown under the headline separated by `·`. A missing `outlet` and
+`author` (as in one unidentified Naturaleza clipping) shows only the headline. Unknown dates are simply omitted.
+Originals of the clips are kept outside the repository in `DEV/temporary/prensa-originales/`.
