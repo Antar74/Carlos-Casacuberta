@@ -41,8 +41,8 @@ window.albumsData = {
     bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=3655840525/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://littlebutterflyrecords.bandcamp.com/album/interbalnearia">Interbalnearia by Carlos Casacuberta</a></iframe>',
 
     videos: [
-      { title: 'Interbalnearia - video 1', youtubeId: '' },
-      { title: 'Interbalnearia - video 2', youtubeId: '' }
+      { title: 'Cerca de nada', youtubeId: 'x88LTEj6FcE' },
+      { title: 'Divina Razón', youtubeId: 'jGfusHfDxoE' }
     ],
 
     gallery: [
@@ -66,9 +66,9 @@ window.albumsData = {
     bandcamp: '',
 
     videos: [
-      { title: 'Naturaleza - video 1', youtubeId: '' },
-      { title: 'Naturaleza - video 2', youtubeId: '' },
-      { title: 'Naturaleza - video 3', youtubeId: '' }
+      { title: 'Lo que merecías', youtubeId: 'cdWt9UQ0Zi8' },
+      { title: 'Ninguna parte', youtubeId: 'bxIpcImdWnY' },
+      { title: 'Cuando ya no quede luz', youtubeId: '2qHFyqDlSP4' }
     ],
 
     gallery: [
@@ -81,7 +81,7 @@ window.albumsData = {
     press: [
       { title: 'El osito', outlet: 'Brecha', date: '13 de mayo de 2014', url: './prensa/naturaleza/critica-brecha-el-osito-2014.pdf' },
       { title: 'Naturaleza', outlet: 'Zona de Obras', date: '5 de noviembre de 2013', url: './prensa/naturaleza/critica-zona-de-obras-2013.pdf' },
-      { title: 'Naturaleza', url: './prensa/naturaleza/critica-naturaleza.jpg' }
+      { title: 'Naturaleza', outlet: 'Revista BLa',  url: './prensa/naturaleza/critica-naturaleza.jpg' }
     ]
   },
 
