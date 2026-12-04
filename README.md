@@ -381,6 +381,9 @@ like it sits on cotton paper. It is a paint texture, not a filter: the stroke wi
   so the grain reads as the paper showing through; they are isolated single pixels so a 2px line stays continuous.
   Intensity is set by the `GRAIN_*` constants at the top of that file (`GRAIN_HOLE_RATIO` = share of holes,
   `GRAIN_LUMA_MIN` = how light the ink gets). Outlines use `border-image ... round` so long rules have no seams.
+  Elements with only some borders (section rules, press rows, footer top) set their own `border-image-width`
+  (e.g. `2px 0 0 0`); otherwise `border-image` also paints the sides with no border and the text looks like it
+  touches the frame. Bio nodes are opaque and sit above the connector overlay for the same reason.
 - `prefers-contrast: more` and print turn the grain off and restore solid white ink.
 
 Pages that include `grain.js`: `inicio.html`, `albumes.html`, `proyectos.html`, `bio.html`, `album.html`.
