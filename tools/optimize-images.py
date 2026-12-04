@@ -54,9 +54,9 @@ FULL_MAX_BYTES = 600 * 1024
 # Ink grain tile (see styles.css / grain.js). The "holes" in the ink are the page
 # background colour, so the grain reads as paper showing through the ink.
 GRAIN_TILE = 256
-GRAIN_LUMA_MIN = 0.88
+GRAIN_LUMA_MIN = 0.94
 GRAIN_CONTRAST = 1.30
-GRAIN_HOLE_RATIO = 0.08  # share of the tile that is background-coloured
+GRAIN_HOLE_RATIO = 0.04  # share of the tile that is background-coloured
 GRAIN_PAPER = (8, 101, 146)  # --bg-primary #086592
 GRAIN_SEED = 17
 GRAIN_DARKEN = 0.90  # the -dim tile, for hover states

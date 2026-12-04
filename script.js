@@ -189,6 +189,7 @@ class LinearConnector {
           const iframe = document.createElement('iframe');
           iframe.style.border = '2px solid white';
           iframe.style.width = '350px';
+          iframe.style.maxWidth = '100%';
           iframe.style.height = '442px';
           iframe.src = `https://bandcamp.com/EmbeddedPlayer/track=${nodeData.trackId}/size=large/bgcol=ffffff/linkcol=63b2cc/tracklist=false/`;
           iframe.setAttribute('frameborder', '0');
