@@ -61,7 +61,38 @@ class LinearConnector {
         element.setAttribute('tabindex', '0');
         element.setAttribute('role', 'region');
         element.setAttribute('aria-label', nodeData.content);
-        
+
+        // Text nodes may carry an image shown above the label (e.g. a portrait)
+        let imageEl = null;
+        if (nodeData.image) {
+          imageEl = document.createElement('img');
+          imageEl.src = nodeData.image;
+          imageEl.alt = nodeData.imageAlt || '';
+          if (nodeData.imageWidth > 0 && nodeData.imageHeight > 0) {
+            imageEl.width = nodeData.imageWidth;
+            imageEl.height = nodeData.imageHeight;
+          }
+          imageEl.loading = 'eager';
+          imageEl.decoding = 'async';
+
+          if (nodeData.imageSmall) {
+            // <picture>: phones always take the small file; elsewhere srcset picks by DPR
+            const picture = document.createElement('picture');
+            picture.className = 'node-text-image';
+            const source = document.createElement('source');
+            source.media = '(max-width: 767px)';
+            source.srcset = nodeData.imageSmall;
+            imageEl.srcset = `${nodeData.imageSmall} 500w, ${nodeData.image} 800w`;
+            imageEl.sizes = nodeData.imageSizes || '380px';
+            picture.appendChild(source);
+            picture.appendChild(imageEl);
+            imageEl = picture;
+          } else {
+            imageEl.className = 'node-text-image';
+          }
+          element.classList.add('has-image');
+        }
+
         if (nodeData.link) {
           const a = document.createElement('a');
           a.href = nodeData.link;
@@ -70,8 +101,10 @@ class LinearConnector {
           a.style.textDecoration = 'none';
           a.style.color = 'inherit';
           a.style.display = 'block';
+          if (imageEl) element.appendChild(imageEl);
           element.appendChild(a);
         } else {
+          if (imageEl) element.appendChild(imageEl);
           const p = document.createElement('p');
           p.className = 'description';
           p.textContent = nodeData.content;

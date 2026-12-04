@@ -312,6 +312,27 @@ body {
   text-align: center;
 }
 
+/* Text node with an image above the label (e.g. the portrait on inicio.html) */
+.text-container.has-image {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 12px;
+  max-width: min(92vw, 400px);
+}
+
+.node-text-image {
+  display: block;
+  width: 100%;
+}
+
+.node-text-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .description {
   font-size: clamp(0.875rem, 2.5vw, 1.125rem);
   font-weight: 400;
@@ -536,7 +557,7 @@ body.loaded .loading-indicator {
 }
 
 /* High Contrast Mode Support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   :root {
     --border-width: 3px;
     --line-width: 3px;
@@ -1251,5 +1272,139 @@ html.lb-open {
   .lb-nav,
   .lb-close {
     transition: none;
+  }
+}
+
+/* Breakpoint overrides so the has-image node can exceed the generic .node-item caps */
+@media (min-width: 1200px) {
+  .node-item.text-container.has-image {
+    max-width: 400px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .node-item.text-container.has-image {
+    max-width: 360px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .node-item.text-container.has-image {
+    max-width: min(92vw, 400px);
+  }
+}
+
+@media (max-width: 480px) {
+  .node-item.text-container.has-image {
+    max-width: min(92vw, 350px);
+  }
+}
+
+/* ==========================================================
+   Ink grain on the 2px ink: connector lines and outlines.
+   Paint-only texture, so the geometry (and the 2px width) never change.
+   Enabled by grain.js, which injects the #ink-grain SVG pattern and adds
+   the `ink-grain` class to <html>.
+   ========================================================== */
+html.ink-grain .connection-line {
+  stroke: url(#ink-grain);
+}
+
+html.ink-grain .nav-link,
+html.ink-grain .page-footer,
+html.ink-grain .image-container,
+html.ink-grain .text-container,
+html.ink-grain .mixed-container,
+html.ink-grain .album-cover,
+html.ink-grain .album-title-box,
+html.ink-grain .photo-item,
+html.ink-grain .bandcamp-frame,
+html.ink-grain .credits-song,
+html.ink-grain .bio-node,
+html.ink-grain .album-section,
+html.ink-grain .press-item,
+html.ink-grain .credits-list li,
+html.ink-grain .lb-frame,
+html.ink-grain .lb-nav,
+html.ink-grain .lb-close {
+  border-image: url("images/ink-grain.png") 2 / var(--border-width) / 0 round;
+}
+
+/* Hover keeps the existing 10% dimming (border-image ignores border-color) */
+html.ink-grain .image-container:hover,
+html.ink-grain .text-container:hover,
+html.ink-grain .mixed-container:hover {
+  border-image-source: url("images/ink-grain-dim.png");
+}
+
+/* The bio page draws its spine and connectors with backgrounds, not borders */
+html.ink-grain .bio-column::before,
+html.ink-grain .bio-node::before {
+  background-image: url("images/ink-grain.png");
+  background-repeat: repeat;
+}
+
+/* Accessibility and print: no texture, pure ink */
+@media (prefers-contrast: more) {
+  html.ink-grain .connection-line {
+    stroke: var(--line-color);
+  }
+
+  html.ink-grain .nav-link,
+  html.ink-grain .page-footer,
+  html.ink-grain .image-container,
+  html.ink-grain .text-container,
+  html.ink-grain .mixed-container,
+  html.ink-grain .album-cover,
+  html.ink-grain .album-title-box,
+  html.ink-grain .photo-item,
+  html.ink-grain .bandcamp-frame,
+  html.ink-grain .credits-song,
+  html.ink-grain .bio-node,
+  html.ink-grain .album-section,
+  html.ink-grain .press-item,
+  html.ink-grain .credits-list li,
+  html.ink-grain .lb-frame,
+  html.ink-grain .lb-nav,
+  html.ink-grain .lb-close {
+    border-image: none;
+  }
+
+  html.ink-grain .bio-column::before,
+  html.ink-grain .bio-node::before {
+    background-image: none;
+    background-color: var(--line-color);
+  }
+}
+
+@media print {
+  html.ink-grain .connection-line {
+    stroke: var(--line-color);
+  }
+
+  html.ink-grain .nav-link,
+  html.ink-grain .page-footer,
+  html.ink-grain .image-container,
+  html.ink-grain .text-container,
+  html.ink-grain .mixed-container,
+  html.ink-grain .album-cover,
+  html.ink-grain .album-title-box,
+  html.ink-grain .photo-item,
+  html.ink-grain .bandcamp-frame,
+  html.ink-grain .credits-song,
+  html.ink-grain .bio-node,
+  html.ink-grain .album-section,
+  html.ink-grain .press-item,
+  html.ink-grain .credits-list li,
+  html.ink-grain .lb-frame,
+  html.ink-grain .lb-nav,
+  html.ink-grain .lb-close {
+    border-image: none;
+  }
+
+  html.ink-grain .bio-column::before,
+  html.ink-grain .bio-node::before {
+    background-image: none;
+    background-color: var(--line-color);
   }
 }

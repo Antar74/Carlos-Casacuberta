@@ -29,7 +29,11 @@
   <script>
     window.galleryConfig = {
       nodes: [
-        { type: 'text', content: 'Carlos Casacuberta', id: 'n0' },
+        { type: 'text', content: 'Carlos Casacuberta', id: 'n0',
+          image: './images/carlos-ascii-800.jpg',
+          imageSmall: './images/carlos-ascii-500.jpg',
+          imageAlt: 'Retrato de Carlos Casacuberta, trama de caracteres',
+          imageWidth: 800, imageHeight: 831 },
         { type: 'text', content: 'Bio',                id: 'n1', link: 'bio.html' },
         // Hidden for now (restore this node, its connection and its layout entry together):
         // { type: 'text', content: 'Proyectos',          id: 'n2' },
@@ -49,5 +53,6 @@
     };
   </script>
   <script src="script.js"></script>
+  <script src="grain.js"></script>
 </body>
 </html>

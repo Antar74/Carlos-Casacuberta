@@ -19,7 +19,9 @@ If a filename has accents, the exact spelling does not matter (matched ignoring 
 
 import argparse
 import json
+import math
 import os
+import random
 import sys
 import unicodedata
 
@@ -49,12 +51,28 @@ FULL_EDGE = 2400
 FULL_QUALITY = 78
 FULL_MAX_BYTES = 600 * 1024
 
+# Ink grain tile (see styles.css / grain.js). The "holes" in the ink are the page
+# background colour, so the grain reads as paper showing through the ink.
+GRAIN_TILE = 256
+GRAIN_LUMA_MIN = 0.88
+GRAIN_CONTRAST = 1.30
+GRAIN_HOLE_RATIO = 0.08  # share of the tile that is background-coloured
+GRAIN_PAPER = (8, 101, 146)  # --bg-primary #086592
+GRAIN_SEED = 17
+GRAIN_DARKEN = 0.90  # the -dim tile, for hover states
+
 # (source file, output name, crop: None or (left, top, right, bottom) in source pixels)
 COVERS = [
     ("logos", "carlos-interbalnearia.png", "carlos-interbalnearia", None),
     ("logos", "carlos-naturaleza.png", "carlos-naturaleza", None),
     ("logos", "carlos-carlos.png", "carlos-carlos", None),
     ("logos", "carlos-retrato.png", "carlos-retrato", None),
+]
+
+# Loose artworks used outside the album pages: source in ../temporary, output in images/.
+# (source file, output base name, widths in px, quality)
+ARTWORK = [
+    ("carlos-ascii.png", "carlos-ascii", (500, 800), 88),
 ]
 
 # album folder -> [(source file, slug, alt text, crop)]
@@ -285,6 +303,111 @@ def build_covers():
     return made
 
 
+def _tileable_noise(size, cells, rng):
+    """Smooth value noise on a `cells` grid, wrapping at the tile edges."""
+    lattice = [[rng.random() for _ in range(cells)] for _ in range(cells)]
+
+    def value(x, y):
+        gx, gy = x / size * cells, y / size * cells
+        x0, y0 = int(gx) % cells, int(gy) % cells
+        x1, y1 = (x0 + 1) % cells, (y0 + 1) % cells
+        tx, ty = gx - int(gx), gy - int(gy)
+        tx = tx * tx * (3 - 2 * tx)  # smoothstep
+        ty = ty * ty * (3 - 2 * ty)
+        top = lattice[y0][x0] * (1 - tx) + lattice[y0][x1] * tx
+        bottom = lattice[y1][x0] * (1 - tx) + lattice[y1][x1] * tx
+        return top * (1 - ty) + bottom * ty
+
+    return [[value(x, y) for x in range(size)] for y in range(size)]
+
+
+def build_grain():
+    """Tileable ink texture: near-white ink with holes in the page background colour."""
+    size = GRAIN_TILE
+    rng = random.Random(GRAIN_SEED)
+    octaves = [(8, 0.20), (16, 0.22), (32, 0.22), (64, 0.18), (128, 0.18)]
+    acc = [[0.0] * size for _ in range(size)]
+    for cells, weight in octaves:
+        layer = _tileable_noise(size, cells, rng)
+        for y in range(size):
+            row, src = acc[y], layer[y]
+            for x in range(size):
+                row[x] += src[x] * weight
+
+    lo, hi = min(map(min, acc)), max(map(max, acc))
+    span = (hi - lo) or 1.0
+    mean = sum(map(sum, acc)) / (size * size)
+
+    def shaped(x, y):
+        n = (acc[y][x] - lo) / span
+        # gentle contrast around the mean so the tile reads as paper, not clouds
+        return max(0.0, min(1.0, mean + (n - mean) * GRAIN_CONTRAST))
+
+    # Isolated single-pixel holes in the page colour, so the ink looks eaten by the
+    # paper. Isolated (not clustered) keeps a 2px line continuous instead of dashed.
+    holes = {
+        (x, y)
+        for y in range(size)
+        for x in range(size)
+        if rng.random() < GRAIN_HOLE_RATIO
+    }
+
+    def pixel(x, y, darken=1.0):
+        if (x, y) in holes:
+            return GRAIN_PAPER
+        n = shaped(x, y)
+        luma = GRAIN_LUMA_MIN + (1.0 - GRAIN_LUMA_MIN) * n
+        v = max(0, min(255, round(255 * luma * darken)))
+        return (v, v, v)
+
+    normal = Image.new("RGB", (size, size))
+    dim = Image.new("RGB", (size, size))
+    normal.putdata([pixel(x, y) for y in range(size) for x in range(size)])
+    dim.putdata([pixel(x, y, GRAIN_DARKEN) for y in range(size) for x in range(size)])
+
+    made = []
+    for name, im in (("ink-grain.png", normal), ("ink-grain-dim.png", dim)):
+        out = os.path.join(IMAGES, name)
+        im.save(out, "PNG", optimize=True)
+        size_bytes = os.path.getsize(out)
+        made.append({"file": name, "width": size, "height": size, "bytes": size_bytes})
+        log(f"  grain {name}  {size}x{size}  {size_bytes / 1024:.0f} KB")
+    return made
+
+
+def build_artwork():
+    made = []
+    for name, base, widths, quality in ARTWORK:
+        try:
+            src = find_source(os.path.join(SITE, "..", "temporary"), name)
+        except (FileNotFoundError, OSError):
+            log(f"  artwork {base}  (source not found, skipped)")
+            continue
+        im = load(src)  # drops unused alpha, converts to sRGB/RGB
+        for w in widths:
+            variant = (
+                fit(im, w)
+                if im.width <= w
+                else im.resize(
+                    (w, max(1, round(im.height * w / im.width))), Image.LANCZOS
+                )
+            )
+            out = os.path.join(IMAGES, f"{base}-{w}.jpg")
+            size = save(variant, out, quality)
+            made.append(
+                {
+                    "file": f"{base}-{w}.jpg",
+                    "width": variant.width,
+                    "height": variant.height,
+                    "bytes": size,
+                }
+            )
+            log(
+                f"  artwork {base}-{w}.jpg  {variant.width}x{variant.height}  {size / 1024:.0f} KB"
+            )
+    return made
+
+
 def build_gallery():
     manifest = {}
     produced = set()
@@ -359,6 +482,10 @@ def main():
 
     log("Covers:")
     covers = build_covers()
+    log("Artwork:")
+    artwork = build_artwork()
+    log("Grain:")
+    grain = build_grain()
     log("Gallery:")
     gallery, produced = build_gallery()
     log("Cleanup:")
@@ -374,7 +501,9 @@ def main():
 
     if as_json or manifest_path:
         payload = json.dumps(
-            {"covers": covers, "gallery": gallery}, ensure_ascii=False, indent=2
+            {"covers": covers, "artwork": artwork, "grain": grain, "gallery": gallery},
+            ensure_ascii=False,
+            indent=2,
         )
         if as_json:
             print(payload)
