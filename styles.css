@@ -734,6 +734,18 @@ body.loaded .loading-indicator {
   gap: 1.5rem;
 }
 
+.video-item {
+  min-width: 0;
+}
+
+/* Optional clarification under a video (e.g. "full film") */
+.video-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 .video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1056,6 +1068,21 @@ body.loaded .loading-indicator {
 
 .credits-list li::marker {
   font-weight: 700;
+}
+
+/* Film credits, shown after a film video */
+.film-credits {
+  max-width: 72ch;
+}
+
+.film-credit {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.film-credit:last-child {
+  margin-bottom: 0;
 }
 
 .credits-missing {

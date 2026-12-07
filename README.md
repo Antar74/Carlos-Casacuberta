@@ -214,6 +214,8 @@ window.galleryConfig = {
 | `imageAlt` | No | Alt text for `image` |
 | `imageWidth` / `imageHeight` | Recommended | Pixel size, reserves space so the layout does not jump |
 | `imageSizes` | No | `sizes` attribute for the desktop srcset (default `380px`) |
+| `note` | No (videos) | Small clarification shown under a video player |
+| `filmCredits` | No | `'Label: value'` lines shown in a ?Cr?ditos de la pel?cula? section after the videos |
 
 ---
 

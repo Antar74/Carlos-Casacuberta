@@ -18,7 +18,8 @@
 //              - A bare URL (the src alone) also works.
 //              - '' (empty) shows a "Reproductor de Bandcamp próximamente" box.
 //              - Delete the line to hide the section.
-// - videos   : [{ title, youtubeId }]. Empty youtubeId shows "Video próximamente".
+// - videos   : [{ title, youtubeId, note }]. Empty youtubeId shows "Video próximamente".
+//              `note` is optional: a short clarification shown under the player.
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
 // - parent   : optional. 'inicio' makes the hero connector start at the Inicio button and
 //              hides the Álbumes link (for releases not listed on the Álbumes page).
@@ -28,6 +29,8 @@
 //              width/height are the image's real pixel size
 //              (they keep the layout from jumping while photos load). Put web-sized JPGs in
 //              images/gallery/<key>/ (about 1600 px on the long side). Empty array or no line hides the section.
+// - filmCredits : optional list of "Label: value" lines, shown in a "Créditos de la película"
+//              section after the videos (for film music pages).
 // - press    : [{ title, author, outlet, date, url }] press clips, newest first.
 //              url points to the clip in prensa/<key>/ (PDF or JPG); it opens in a new tab.
 //              author / outlet / date are optional and shown under the title.
@@ -65,7 +68,7 @@ window.albumsData = {
     title: 'Naturaleza',
     year: 2013,
     cover: './images/carlos-naturaleza.jpg',
-    bandcamp: '',
+    bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=3311724105/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/naturaleza">Naturaleza by Carlos Casacuberta</a></iframe>',
 
     videos: [
       { title: 'Lo que merecías', youtubeId: 'cdWt9UQ0Zi8' },
@@ -92,7 +95,7 @@ window.albumsData = {
     title: ':Carlos',
     year: 2006,
     cover: './images/carlos-carlos.jpg',
-    bandcamp: '',
+    bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=3636774828/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/carlos">:carlos by Carlos Casacuberta</a></iframe>',
 
     videos: [
       { title: 'Donde nunca voy', youtubeId: 'dE7K1nbjLi0' },
@@ -121,16 +124,31 @@ window.albumsData = {
     ]
   },
 
-  // ---------------------------------------------------------------- Campo de espigas
+  // ------------------------------------------- Alcira y el campo de Espigas
   'campo-de-espigas': {
-    title: 'Campo de espigas',
-    year: 2026,
+    title: 'Alcira y el campo de Espigas',
     cover: './images/campo-de-espigas.jpg',
-    // Reached from Inicio (it is not listed on the ?lbumes page): the hero line
-    // comes from the Inicio button and the ?lbumes link is hidden.
+    // Reached from Inicio (it is not listed on the Álbumes page): the hero line
+    // comes from the Inicio button and the Álbumes link is hidden.
     parent: 'inicio',
 
-    bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>'
+    bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>',
+
+    videos: [
+      {
+        title: 'Alcira y el campo de espigas. Película completa',
+        youtubeId: 'xXD5FmGBWOQ',
+        note: 'Película completa de Agustín Fernández Gabard. «Campo de espigas» es parte de su banda sonora.'
+      }
+    ],
+
+    filmCredits: [
+      'Dirección y guión: Agustín Fernández Gabard',
+      'Producción: Margarita Brum',
+      'Fotografía: Jorge Fierro',
+      'Montaje: Paola Perkal',
+      'Música: Carlos Casacuberta'
+    ]
   }
 
 };

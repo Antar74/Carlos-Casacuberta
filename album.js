@@ -282,7 +282,8 @@
     return;
   }
 
-  const fullTitle = `${album.title} (${album.year})`;
+  // The year is shown in parentheses when present; titles can omit it.
+  const fullTitle = album.year ? `${album.title} (${album.year})` : album.title;
   document.title = `CARLOS / ${fullTitle}`;
 
   // Connector lines (drawn over the page, positioned by connectHero below)
@@ -456,9 +457,31 @@
         frame.classList.add('video-empty');
         frame.appendChild(el('span', '', 'Video próximamente'));
       }
-      grid.appendChild(frame);
+      const cell = el('div', 'video-item');
+      cell.appendChild(frame);
+      if (v.note) cell.appendChild(el('p', 'video-note', v.note));
+      grid.appendChild(cell);
     });
     s.appendChild(grid);
+    root.appendChild(s);
+  }
+
+  // Optional film credits, shown after the videos (e.g. the film a video belongs to)
+  if (album.filmCredits && album.filmCredits.length) {
+    const s = section(album.filmCreditsTitle || 'Cr\u00e9ditos de la pel\u00edcula', 'album-film-credits');
+    const list = el('div', 'film-credits');
+    album.filmCredits.forEach(line => {
+      const row = el('p', 'film-credit');
+      const idx = line.indexOf(':');
+      if (idx > 0) {
+        row.appendChild(el('strong', 'credit-label', line.slice(0, idx + 1)));
+        row.appendChild(document.createTextNode(' ' + line.slice(idx + 1).trim()));
+      } else {
+        row.textContent = line;
+      }
+      list.appendChild(row);
+    });
+    s.appendChild(list);
     root.appendChild(s);
   }
 
