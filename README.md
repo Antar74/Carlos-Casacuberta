@@ -260,7 +260,8 @@ Each album page is built from two places:
 | Title, year, cover, Bandcamp embed, videos, photos, press | `albums-data.js` (one independent block per album) |
 | Track list, credits and any long text | `albums/<key>.txt`, e.g. `albums/carlos.txt` |
 
-The page for an album is `album.html?id=<key>`. Keys today: `interbalnearia`, `naturaleza`, `carlos`.
+The page for an album is `album.html?id=<key>`. Keys today: `interbalnearia`, `naturaleza`, `carlos`, `campo-de-espigas` (film music, linked from the
+"M?sica de pel?culas" node on the home page).
 
 ### Editing the text file
 

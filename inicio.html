@@ -37,18 +37,21 @@
         { type: 'text', content: 'Bio',                id: 'n1', link: 'bio.html' },
         // Hidden for now (restore this node, its connection and its layout entry together):
         // { type: 'text', content: 'Proyectos',          id: 'n2' },
-        { type: 'text', content: 'Álbumes',            id: 'n3', link: 'albumes.html' }
+        { type: 'text', content: 'Álbumes',            id: 'n3', link: 'albumes.html' },
+        { type: 'text', content: 'Música de películas', id: 'n4', link: 'album.html?id=campo-de-espigas' }
       ],
       connections: [
         { from: 'n0', to: 'n1', fromAnchor: 'bottom', toAnchor: 'top-left' },
         // { from: 'n0', to: 'n2', fromAnchor: 'bottom', toAnchor: 'top-right' },
-        { from: 'n0', to: 'n3', fromAnchor: 'bottom', toAnchor: 'top-left' }
+        { from: 'n0', to: 'n3', fromAnchor: 'bottom', toAnchor: 'top-left' },
+        { from: 'n0', to: 'n4', fromAnchor: 'bottom', toAnchor: 'top-right' }
       ],
       layout: [
         { row: 1, col: 3, alignSelf: 'flex-end' },
         { row: 2, col: 1, alignSelf: 'flex-start' },
         // { row: 3, col: 3, alignSelf: 'flex-end' },   // Proyectos
-        { row: 3, col: 2, alignSelf: 'center' }
+        { row: 3, col: 2, alignSelf: 'center' },
+        { row: 3, col: 3, alignSelf: 'flex-end' }
       ]
     };
   </script>

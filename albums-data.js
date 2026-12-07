@@ -117,6 +117,15 @@ window.albumsData = {
       { title: 'Tecnolírico', author: 'Guilherme de Alencar Pinto', outlet: 'Brecha', date: '2005', url: './prensa/carlos/nota-alencar-pinto-brecha-2005.pdf' },
       { title: '20 en 10 palabras', author: 'Victoria Melián', outlet: 'elObservador', date: '8 de mayo de 2005', url: './prensa/carlos/contratapa-el-observador-2005.pdf' }
     ]
+  },
+
+  // ---------------------------------------------------------------- Campo de espigas
+  'campo-de-espigas': {
+    title: 'Campo de espigas',
+    year: 2026,
+    cover: './images/campo-de-espigas.jpg',
+
+    bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>'
   }
 
 };

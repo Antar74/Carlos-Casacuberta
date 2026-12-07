@@ -1303,6 +1303,12 @@ html.lb-open {
   .node-item.text-container.has-image {
     max-width: min(92vw, 350px);
   }
+
+  /* Portrait at 75% of its size, centred; the label keeps the node width */
+  .node-text-image {
+    width: 75%;
+    margin-inline: auto;
+  }
 }
 
 /* ==========================================================
@@ -1375,7 +1381,12 @@ html.ink-grain .bio-figure {
   z-index: 2;
 }
 
-html.ink-grain .bio-node {
+html.ink-grain .bio-node,
+html.ink-grain .text-container,
+html.ink-grain .image-container,
+html.ink-grain .mixed-container {
+  /* Same blue as the page over the same blue: visually identical, but the
+     connector lines behind the nodes no longer show through the text. */
   background-color: #086592;
 }
 

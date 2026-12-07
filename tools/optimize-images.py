@@ -67,6 +67,7 @@ COVERS = [
     ("logos", "carlos-naturaleza.png", "carlos-naturaleza", None),
     ("logos", "carlos-carlos.png", "carlos-carlos", None),
     ("logos", "carlos-retrato.png", "carlos-retrato", None),
+    ("logos", "campo-de-espigas.jpg", "campo-de-espigas", None),
 ]
 
 # Loose artworks used outside the album pages: source in ../temporary, output in images/.
