@@ -20,6 +20,8 @@
 //              - Delete the line to hide the section.
 // - videos   : [{ title, youtubeId }]. Empty youtubeId shows "Video próximamente".
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
+// - parent   : optional. 'inicio' makes the hero connector start at the Inicio button and
+//              hides the Álbumes link (for releases not listed on the Álbumes page).
 // - gallery  : [{ src, full, width, height, alt }] related photos, in display order.
 //              src   = grid image (images/gallery/<key>/<slug>-800.jpg)
 //              full  = large image shown in the lightbox (<slug>-2400.jpg); omit if there is no bigger version
@@ -124,6 +126,9 @@ window.albumsData = {
     title: 'Campo de espigas',
     year: 2026,
     cover: './images/campo-de-espigas.jpg',
+    // Reached from Inicio (it is not listed on the ?lbumes page): the hero line
+    // comes from the Inicio button and the ?lbumes link is hidden.
+    parent: 'inicio',
 
     bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>'
   }

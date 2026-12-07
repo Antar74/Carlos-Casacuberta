@@ -327,9 +327,16 @@
 
   connectHero();
 
-  // Albumes (nav) -> title box (diagonal), title box -> cover box (vertical)
+  // Nav (Inicio or ?lbumes) -> title box (diagonal), title box -> cover box (vertical).
+  // Albums with `parent: 'inicio'` are not listed on the ?lbumes page, so the
+  // ?lbumes link is removed and the line comes from Inicio instead.
   function connectHero() {
-    const nav = document.getElementById('nav-albumes');
+    const fromInicio = album.parent === 'inicio';
+    if (fromInicio) {
+      const albumes = document.getElementById('nav-albumes');
+      if (albumes) albumes.remove();
+    }
+    const nav = document.getElementById(fromInicio ? 'nav-inicio' : 'nav-albumes');
     if (!nav) return;
 
     const make = () => {

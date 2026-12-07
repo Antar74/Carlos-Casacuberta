@@ -1306,7 +1306,7 @@ html.lb-open {
 
   /* Portrait at 75% of its size, centred; the label keeps the node width */
   .node-text-image {
-    width: 75%;
+    width: 65%;
     margin-inline: auto;
   }
 }
