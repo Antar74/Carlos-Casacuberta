@@ -22,7 +22,7 @@ Letra y música de Carlos Casacuberta, excepto Luna tucumana, de Atahualpa Yupan
 Diseño gráfico: Harto/H. W. Terpines
 Fotografía: Matilde Campodónico
 
-Donde nunca voy
+# Donde nunca voy
 Batería: Pepe Canedo
 Guitarra eléctrica, slide, bajo sin trastes, armónica, sintetizador, piano Rhodes, programación de samples, voz y coros: Carlos Casacuberta
 Guitarra con distorsión, guitarra wawa, guitarra acústica, programación en Reason, slide, bajo sin trastes, contrabajo, arreglo de cuerdas, arreglo de flauta, programación de sintetizadores, copas: Gabriel Casacuberta

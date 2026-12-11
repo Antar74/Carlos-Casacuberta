@@ -1,16 +1,14 @@
 // Bio page connectors.
 // Inicio -> junction (diagonal, from the middle of Inicio to the middle-left of
-// the Biografia row). The junction is the point where the vertical spine meets
-// Biografia's connector. "Descargar" joins the same spine above it, and the other
-// subtitles join it below, so everything connects through Biografia.
+// the download row). The junction is where the vertical spine meets the download
+// node, and the remaining subtitles join the spine below it.
 (function () {
   const main = document.querySelector('.bio-main');
   const svg = document.querySelector('.bio-lines');
   const column = document.querySelector('.bio-column');
   const inicio = document.getElementById('nav-inicio');
   const download = document.getElementById('bio-download');
-  const title = document.getElementById('bio-title');
-  if (!main || !svg || !column || !inicio || !download || !title) return;
+  if (!main || !svg || !column || !inicio || !download) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   const diagonal = document.createElementNS(NS, 'path');
@@ -21,12 +19,11 @@
     const origin = main.getBoundingClientRect();
     const colRect = column.getBoundingClientRect();
     const i = inicio.getBoundingClientRect();
-    const t = title.getBoundingClientRect();
     const d = download.getBoundingClientRect();
 
-    // Junction: spine x (column left edge), vertical middle of Biografia
+    // Junction: spine x (column left edge), vertical middle of the download node
     const jx = colRect.left - origin.left;
-    const jy = t.top - origin.top + t.height / 2;
+    const jy = d.top - origin.top + d.height / 2;
     // Inicio: right edge, vertical middle
     const sx = i.right - origin.left;
     const sy = i.top - origin.top + i.height / 2;

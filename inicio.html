@@ -23,35 +23,56 @@
   
   <footer class="page-footer">
     <p class="footer-text">Montevideo 2026</p>
-    <a href="https://www.peyoteasesino.com/" target="_blank" rel="noopener noreferrer" class="footer-link">El Peyote Asesino</a>
+    <nav class="footer-social" aria-label="Redes y contacto">
+      <a class="footer-icon" href="https://www.instagram.com/c_casacuberta/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+      </a>
+      <a class="footer-icon" href="https://www.facebook.com/carlos.casacuberta/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H16.7V4.6c-.3-.04-1.3-.12-2.45-.12-2.42 0-4.08 1.48-4.08 4.2v2.22H7.5V14h2.67v8h3.33z"/></svg>
+      </a>
+      <a class="footer-icon" href="https://open.spotify.com/artist/1YzxqVqIQGXQRGSuXUainE" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.58 14.43a.72.72 0 01-.99.24c-2.72-1.66-6.14-2.04-10.17-1.12a.72.72 0 11-.32-1.4c4.4-1 8.18-.58 11.24 1.29.34.2.45.65.24.99zm1.22-2.72a.9.9 0 01-1.24.3c-3.11-1.91-7.85-2.46-11.53-1.35a.9.9 0 11-.52-1.72c4.2-1.28 9.44-.66 13.02 1.53.42.26.55.81.27 1.24zm.1-2.83c-3.73-2.22-9.88-2.42-13.44-1.34a1.08 1.08 0 11-.63-2.07c4.08-1.24 10.87-1 15.14 1.53a1.08 1.08 0 01-1.1 1.86l.03.02z"/></svg>
+      </a>
+      <a class="footer-icon" href="https://carloscasacuberta.bandcamp.com/" target="_blank" rel="noopener noreferrer" aria-label="Bandcamp" title="Bandcamp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 17.2 6.8 6.8H23L17.2 17.2z"/></svg>
+      </a>
+      <a class="footer-email" href="mailto:ccasacuberta@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 5h20v14H2V5zm2 2v.5l8 5.3 8-5.3V7H4zm16 10V9.8l-8 5.3-8-5.3V17h16z"/></svg>
+        <span>ccasacuberta@gmail.com</span>
+      </a>
+    </nav>
   </footer>
   
   <script>
     window.galleryConfig = {
       nodes: [
         { type: 'text', content: 'Carlos Casacuberta', id: 'n0',
-          image: './images/carlos-ascii-800.jpg',
-          imageSmall: './images/carlos-ascii-500.jpg',
-          imageAlt: 'Retrato de Carlos Casacuberta, trama de caracteres',
-          imageWidth: 800, imageHeight: 831 },
+          image: './images/carlos-casacuberta-2026-800.jpg',
+          imageSmall: './images/carlos-casacuberta-2026-500.jpg',
+          imageAlt: 'Retrato de Carlos Casacuberta, 2026',
+          imageWidth: 770, imageHeight: 800,
+          imageCompact: true },
         { type: 'text', content: 'Bio',                id: 'n1', link: 'bio.html' },
         // Hidden for now (restore this node, its connection and its layout entry together):
         // { type: 'text', content: 'Proyectos',          id: 'n2' },
-        { type: 'text', content: 'Álbumes',            id: 'n3', link: 'albumes.html' },
-        { type: 'text', content: 'Música de películas', id: 'n4', link: 'album.html?id=campo-de-espigas' }
+        { type: 'text', content: 'Discos',              id: 'n3', link: 'albumes.html' },
+        { type: 'text', content: 'Música para películas', id: 'n4', link: 'album.html?id=campo-de-espigas' },
+        { type: 'text', content: 'Peyote Asesino',     id: 'n5', link: 'peyote.html' }
       ],
       connections: [
         { from: 'n0', to: 'n1', fromAnchor: 'bottom', toAnchor: 'top-left' },
         // { from: 'n0', to: 'n2', fromAnchor: 'bottom', toAnchor: 'top-right' },
         { from: 'n0', to: 'n3', fromAnchor: 'bottom', toAnchor: 'top-left' },
-        { from: 'n0', to: 'n4', fromAnchor: 'bottom', toAnchor: 'top-right' }
+        { from: 'n0', to: 'n4', fromAnchor: 'bottom', toAnchor: 'top-right' },
+        { from: 'n3', to: 'n5', fromAnchor: 'bottom', toAnchor: 'top' }
       ],
       layout: [
         { row: 1, col: 3, alignSelf: 'flex-end' },
         { row: 2, col: 1, alignSelf: 'flex-start' },
         // { row: 3, col: 3, alignSelf: 'flex-end' },   // Proyectos
         { row: 3, col: 2, alignSelf: 'center' },
-        { row: 3, col: 3, alignSelf: 'flex-end' }
+        { row: 3, col: 3, alignSelf: 'flex-end' },
+        { row: 4, col: 2, alignSelf: 'center' }
       ]
     };
   </script>

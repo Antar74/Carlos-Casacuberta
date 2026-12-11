@@ -173,18 +173,6 @@ GALLERY = {
             "Lamparita con filamento rojo sobre un cable, contra un cielo celeste",
             None,
         ),
-        (
-            "tapa_contra.tif",
-            "paisaje-anteojos",
-            "Paisaje verde difuminado con parte de unos anteojos a la derecha",
-            None,
-        ),
-        (
-            "contra_exterior_bra.tif",
-            "paisaje-verde",
-            "Paisaje verde y blanco difuminado",
-            (6, 0, 1831, 1488),
-        ),
     ],
 }
 

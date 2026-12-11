@@ -58,6 +58,7 @@ class LinearConnector {
       if (nodeData.type === 'text') {
         element = document.createElement('div');
         element.className = 'text-container node-item';
+        if (nodeData.large) element.classList.add('is-large');
         element.setAttribute('tabindex', '0');
         element.setAttribute('role', 'region');
         element.setAttribute('aria-label', nodeData.content);
@@ -79,6 +80,7 @@ class LinearConnector {
             // <picture>: phones always take the small file; elsewhere srcset picks by DPR
             const picture = document.createElement('picture');
             picture.className = 'node-text-image';
+            if (nodeData.imageCompact) picture.classList.add('is-compact');
             const source = document.createElement('source');
             source.media = '(max-width: 767px)';
             source.srcset = nodeData.imageSmall;
@@ -89,6 +91,7 @@ class LinearConnector {
             imageEl = picture;
           } else {
             imageEl.className = 'node-text-image';
+            if (nodeData.imageCompact) imageEl.classList.add('is-compact');
           }
           element.classList.add('has-image');
         }
@@ -96,6 +99,10 @@ class LinearConnector {
         if (nodeData.link) {
           const a = document.createElement('a');
           a.href = nodeData.link;
+          if (/^https?:\/\//.test(nodeData.link)) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
           a.className = 'description node-link';
           a.textContent = nodeData.content;
           a.style.textDecoration = 'none';
@@ -130,6 +137,10 @@ class LinearConnector {
           element.removeAttribute('aria-label');
           const a = document.createElement('a');
           a.href = nodeData.link;
+          if (/^https?:\/\//.test(nodeData.link)) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
           a.className = 'image-link node-link';
           a.appendChild(img);
           element.appendChild(a);
@@ -176,6 +187,52 @@ class LinearConnector {
           p.className = 'description mixed-text';
           p.textContent = nodeData.text;
           element.appendChild(p);
+        }
+
+      } else if (nodeData.type === 'feature') {
+        element = document.createElement('div');
+        element.className = 'feature-container node-item';
+        element.setAttribute('tabindex', '0');
+        element.setAttribute('role', 'region');
+        element.setAttribute('aria-label', nodeData.content || '');
+
+        const heading = document.createElement('h2');
+        heading.className = 'feature-title';
+        heading.textContent = nodeData.content || '';
+        element.appendChild(heading);
+
+        const paragraphs = Array.isArray(nodeData.text) ? nodeData.text : [nodeData.text || ''];
+        paragraphs.filter(Boolean).forEach(text => {
+          const p = document.createElement('p');
+          p.className = 'feature-text';
+          p.textContent = text;
+          element.appendChild(p);
+        });
+
+        if (Array.isArray(nodeData.images) && nodeData.images.length) {
+          const row = document.createElement('div');
+          row.className = 'feature-covers';
+          nodeData.images.forEach(item => {
+            const figure = document.createElement('figure');
+            figure.className = 'feature-cover';
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.alt || '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            if (item.width > 0 && item.height > 0) {
+              img.width = item.width;
+              img.height = item.height;
+            }
+            figure.appendChild(img);
+            if (item.caption) {
+              const caption = document.createElement('figcaption');
+              caption.textContent = item.caption;
+              figure.appendChild(caption);
+            }
+            row.appendChild(figure);
+          });
+          element.appendChild(row);
         }
 
       } else if (nodeData.type === 'embed') {
@@ -299,7 +356,12 @@ class LinearConnector {
         const layout = this.config.layout[index];
         if (layout) {
           node.element.style.gridRow = layout.row;
-          node.element.style.gridColumn = layout.col;
+          if (layout.colSpan) {
+            node.element.style.gridColumn =
+              layout.colSpan >= cols ? '1 / -1' : `${layout.col} / span ${layout.colSpan}`;
+          } else {
+            node.element.style.gridColumn = layout.col;
+          }
           node.element.style.alignSelf = layout.alignSelf || 'center';
           node.element.style.justifySelf = 'center';
         }

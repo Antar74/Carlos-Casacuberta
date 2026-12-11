@@ -22,7 +22,7 @@
 //              `note` is optional: a short clarification shown under the player.
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
 // - parent   : optional. 'inicio' makes the hero connector start at the Inicio button and
-//              hides the Álbumes link (for releases not listed on the Álbumes page).
+//              hides the Discos link (for releases not listed on the Discos page).
 // - gallery  : [{ src, full, width, height, alt }] related photos, in display order.
 //              src   = grid image (images/gallery/<key>/<slug>-800.jpg)
 //              full  = large image shown in the lightbox (<slug>-2400.jpg); omit if there is no bigger version
@@ -90,10 +90,10 @@ window.albumsData = {
     ]
   },
 
-  // ---------------------------------------------------------------- :Carlos
+  // ---------------------------------------------------------------- :carlos
   carlos: {
-    title: ':Carlos',
-    year: 2006,
+    title: ':carlos',
+    year: 2005,
     cover: './images/carlos-carlos.jpg',
     bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=3636774828/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/carlos">:carlos by Carlos Casacuberta</a></iframe>',
 
@@ -111,9 +111,7 @@ window.albumsData = {
       { src: './images/gallery/carlos/ojito-800.jpg', full: './images/gallery/carlos/ojito-2400.jpg', width: 800, height: 400, alt: 'Primer plano de un ojo sobre fondo negro' },
       { src: './images/gallery/carlos/lentejin-800.jpg', full: './images/gallery/carlos/lentejin-2400.jpg', width: 800, height: 800, alt: 'Primer plano de una nariz y una boca, en blanco y negro' },
       { src: './images/gallery/carlos/foquitos-800.jpg', full: './images/gallery/carlos/foquitos-2400.jpg', width: 800, height: 410, alt: 'Guirnalda de lamparitas encendidas contra un cielo con nubes' },
-      { src: './images/gallery/carlos/transparencia-800.jpg', full: './images/gallery/carlos/transparencia-2400.jpg', width: 800, height: 640, alt: 'Lamparita con filamento rojo sobre un cable, contra un cielo celeste' },
-      { src: './images/gallery/carlos/paisaje-anteojos-800.jpg', full: './images/gallery/carlos/paisaje-anteojos-2400.jpg', width: 800, height: 410, alt: 'Paisaje verde difuminado con parte de unos anteojos a la derecha' },
-      { src: './images/gallery/carlos/paisaje-verde-800.jpg', full: './images/gallery/carlos/paisaje-verde-2400.jpg', width: 800, height: 652, alt: 'Paisaje verde y blanco difuminado' }
+      { src: './images/gallery/carlos/transparencia-800.jpg', full: './images/gallery/carlos/transparencia-2400.jpg', width: 800, height: 640, alt: 'Lamparita con filamento rojo sobre un cable, contra un cielo celeste' }
     ],
 
     press: [
@@ -128,8 +126,8 @@ window.albumsData = {
   'campo-de-espigas': {
     title: 'Alcira y el campo de Espigas',
     cover: './images/campo-de-espigas.jpg',
-    // Reached from Inicio (it is not listed on the Álbumes page): the hero line
-    // comes from the Inicio button and the Álbumes link is hidden.
+    // Reached from Inicio (it is not listed on the Discos page): the hero line
+    // comes from the Inicio button and the Discos link is hidden.
     parent: 'inicio',
 
     bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>',

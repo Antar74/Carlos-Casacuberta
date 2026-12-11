@@ -43,8 +43,8 @@ Define each node with `type`, content/source, and a unique `id`.
 ### Complete Example
 ```javascript
 nodes: [
-  { type: 'text',   content: ':carlos 2006',           id: 'node-0' },
-  { type: 'image',  src: 'http://example.com/img1.jpg', alt: 'carlos 2006',   id: 'node-1' },
+  { type: 'text',   content: ':carlos 2005',           id: 'node-0' },
+  { type: 'image',  src: 'http://example.com/img1.jpg', alt: 'carlos 2005',   id: 'node-1' },
   { type: 'image',  src: 'http://example.com/img2.jpg', alt: 'Naturaleza 2013', id: 'node-2' },
   { type: 'text',   content: 'Naturaleza 2013',        id: 'node-3' }
 ]
@@ -132,7 +132,7 @@ nodes: [
   { type: 'mixed', image: {...}, text: 'Carlos', id: 'n0' },
   { type: 'text', content: 'Bio', id: 'n1' },
   { type: 'text', content: 'Proyectos', id: 'n2' },
-  { type: 'text', content: 'Albumes', id: 'n3' },
+  { type: 'text', content: 'Discos', id: 'n3' },
   { type: 'text', content: 'Arte', id: 'n4' }
 ],
 connections: [
@@ -178,8 +178,8 @@ layout: [
 ```javascript
 window.galleryConfig = {
   nodes: [
-    { type: 'text',   content: ':carlos 2006',                    id: 'n0' },
-    { type: 'image',  src: 'http://example.com/photo1.jpg',       alt: 'Carlos 2006', id: 'n1' },
+    { type: 'text',   content: ':carlos 2005',                    id: 'n0' },
+    { type: 'image',  src: 'http://example.com/photo1.jpg',       alt: 'Carlos 2005', id: 'n1' },
     { type: 'text',   content: 'Naturaleza 2013',                 id: 'n2' },
     { type: 'image',  src: 'http://example.com/photo2.jpg',       alt: 'Nature 2013',  id: 'n3' }
   ],
@@ -203,10 +203,14 @@ window.galleryConfig = {
 
 | Property | Required | Description |
 |----------|----------|-------------|
-| `type` | Yes | `'text'`, `'image'`, `'mixed'` or `'embed'` |
+| `type` | Yes | `'text'`, `'image'`, `'mixed'`, `'embed'` or `'feature'` |
 | `id` | Yes | Unique identifier (used for connections) |
 | `content` | For text | The text to display |
 | `link` | No | Makes a text or image node a link |
+| `large` | No (text) | Renders a larger text/link node (e.g. `Peyote asesino` on Discos) |
+| `text` | No (feature) | Intro paragraph (string or array of paragraphs) |
+| `images` | No (feature) | `[{ src, alt, caption, width, height }]` covers shown in a row |
+| `colSpan` | No (layout) | Number of grid columns the node spans |
 | `src` | For images | Image URL |
 | `alt` | For images | Image alt text |
 | `image` | No (text nodes) | Image shown above the label, e.g. the portrait on `inicio.html` |
@@ -214,6 +218,7 @@ window.galleryConfig = {
 | `imageAlt` | No | Alt text for `image` |
 | `imageWidth` / `imageHeight` | Recommended | Pixel size, reserves space so the layout does not jump |
 | `imageSizes` | No | `sizes` attribute for the desktop srcset (default `380px`) |
+| `imageCompact` | No | Shrinks the text-node portrait to ~85% of the node width (55% on phones) |
 | `note` | No (videos) | Small clarification shown under a video player |
 | `filmCredits` | No | `'Label: value'` lines shown in a ?Cr?ditos de la pel?cula? section after the videos |
 
@@ -231,12 +236,16 @@ window.galleryConfig = {
 ## File Structure
 
 ```
-DEV/
-├── inicio.html      # Main page (edit this for content)
-├── albumes.html     # Alternative page
-├── script.js        # Gallery logic (no need to edit)
-├── styles.css       # Styling (no need to edit)
-└── backup/          # Original files (backup)
+DEV/Carlos Casacuberta/
+├── inicio.html      # Home (connected gallery)
+├── albumes.html     # Discos (connected gallery)
+├── peyote.html      # Peyote Asesino (feature node + website link)
+├── album.html       # Album detail page (album.html?id=<key>)
+├── bio.html         # Bio + CV
+├── proyectos.html   # Proyectos
+├── script.js        # Gallery logic
+├── styles.css       # Styling
+└── tools/           # Image build script
 ```
 
 ---
@@ -261,12 +270,12 @@ Each album page is built from two places:
 |---|---|
 | Title, year, cover, Bandcamp embed, videos, photos, press | `albums-data.js` (one independent block per album) |
 
-Albums reached from somewhere other than the Álbumes page can set `parent: 'inicio'`; the hero connector
-then starts at the Inicio button and the Álbumes nav link is hidden on that page.
+Albums reached from somewhere other than the Discos page can set `parent: 'inicio'`; the hero connector
+then starts at the Inicio button and the Discos nav link is hidden on that page.
 | Track list, credits and any long text | `albums/<key>.txt`, e.g. `albums/carlos.txt` |
 
 The page for an album is `album.html?id=<key>`. Keys today: `interbalnearia`, `naturaleza`, `carlos`, `campo-de-espigas` (film music, linked from the
-"M?sica de pel?culas" node on the home page).
+"Música para películas" node on the home page).
 
 ### Editing the text file
 

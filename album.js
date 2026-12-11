@@ -275,7 +275,7 @@
     document.title = 'CARLOS / ÁLBUM NO ENCONTRADO';
     const box = el('section', 'album-section album-notfound');
     box.appendChild(el('p', 'album-paragraph', 'No se encontró el álbum solicitado.'));
-    const back = el('a', 'nav-link', 'Volver a Álbumes');
+    const back = el('a', 'nav-link', 'Volver a Discos');
     back.href = 'albumes.html';
     box.appendChild(back);
     root.appendChild(box);
@@ -411,11 +411,12 @@
     root.appendChild(s);
   }
 
-  // Créditos: text loaded from albums/<id>.txt (or album.textFile). The section is
-  // created here so it keeps its place in the page, and filled in when the file
-  // arrives. If the file is empty it is removed; if it fails, a short note is shown.
+  // Credits: text loaded from albums/<id>.txt (or album.textFile). No section
+  // heading: the text starts directly with its "Lista de temas". The section keeps
+  // its place in the page and is filled in when the file arrives. If the file is
+  // empty it is removed; if it fails, a short note is shown.
   if (album.textFile !== false) {
-    const s = section('Créditos', 'album-credits');
+    const s = el('section', 'album-section album-credits');
     s.hidden = true;
     root.appendChild(s);
 
