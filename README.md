@@ -245,6 +245,7 @@ DEV/Carlos Casacuberta/
 ├── proyectos.html   # Proyectos
 ├── script.js        # Gallery logic
 ├── styles.css       # Styling
+├── .nojekyll        # Lets GitHub Pages serve files whose names start with "_" (e.g. the bio photo)
 └── tools/           # Image build script
 ```
 

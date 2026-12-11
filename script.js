@@ -194,12 +194,14 @@ class LinearConnector {
         element.className = 'feature-container node-item';
         element.setAttribute('tabindex', '0');
         element.setAttribute('role', 'region');
-        element.setAttribute('aria-label', nodeData.content || '');
+        element.setAttribute('aria-label', nodeData.label || nodeData.content || '');
 
-        const heading = document.createElement('h2');
-        heading.className = 'feature-title';
-        heading.textContent = nodeData.content || '';
-        element.appendChild(heading);
+        if (nodeData.content) {
+          const heading = document.createElement('h2');
+          heading.className = 'feature-title';
+          heading.textContent = nodeData.content;
+          element.appendChild(heading);
+        }
 
         const paragraphs = Array.isArray(nodeData.text) ? nodeData.text : [nodeData.text || ''];
         paragraphs.filter(Boolean).forEach(text => {
