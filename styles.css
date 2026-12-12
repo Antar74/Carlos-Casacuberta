@@ -1316,7 +1316,7 @@ body.loaded .loading-indicator {
 .players-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
 }
 
