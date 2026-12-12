@@ -410,6 +410,19 @@ body {
   display: block;
 }
 
+/* Bandcamp player inside a feature node */
+.feature-embed {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 0.25rem;
+}
+
+.feature-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
 /* Links row (Bandcamp, official site, video...) inside a feature node */
 .feature-links {
   display: flex;
@@ -464,6 +477,11 @@ body {
   width: clamp(140px, 22vw, 240px);
 }
 
+/* A single cover (artes visuales) gets a bit more presence */
+.feature-container.is-article .feature-cover:only-child {
+  width: clamp(180px, 26vw, 300px);
+}
+
 .feature-container.is-article .feature-links {
   justify-content: flex-start;
 }
@@ -471,6 +489,20 @@ body {
 /* The feature node is wider than the regular gallery nodes */
 .node-item.feature-container {
   max-width: min(96vw, 1000px);
+}
+
+/* Home portrait: pull it ~15% of the viewport to the left of the right column */
+@media (min-width: 768px) {
+  .node-item.home-portrait {
+    position: relative;
+    left: -15vw;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .node-item.home-portrait {
+    left: -6vw;
+  }
 }
 
 .node-link {

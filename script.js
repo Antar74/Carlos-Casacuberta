@@ -59,6 +59,9 @@ class LinearConnector {
         element = document.createElement('div');
         element.className = 'text-container node-item';
         if (nodeData.large) element.classList.add('is-large');
+        if (nodeData.className) {
+          nodeData.className.split(/\s+/).filter(Boolean).forEach(cls => element.classList.add(cls));
+        }
         element.setAttribute('tabindex', '0');
         element.setAttribute('role', 'region');
         element.setAttribute('aria-label', nodeData.content);
@@ -206,15 +209,10 @@ class LinearConnector {
           element.appendChild(heading);
         }
 
-        const paragraphs = Array.isArray(nodeData.text) ? nodeData.text : [nodeData.text || ''];
-        paragraphs.filter(Boolean).forEach(text => {
-          const p = document.createElement('p');
-          p.className = 'feature-text';
-          p.textContent = text;
-          element.appendChild(p);
-        });
+        const isArticle = element.classList.contains('is-article');
 
-        if (Array.isArray(nodeData.images) && nodeData.images.length) {
+        const renderImages = () => {
+          if (!Array.isArray(nodeData.images) || !nodeData.images.length) return;
           const row = document.createElement('div');
           row.className = 'feature-covers';
           nodeData.images.forEach(item => {
@@ -248,6 +246,38 @@ class LinearConnector {
             row.appendChild(figure);
           });
           element.appendChild(row);
+        };
+
+        // Article layout: title, cover art, text, player, links.
+        if (isArticle) renderImages();
+
+        const paragraphs = Array.isArray(nodeData.text) ? nodeData.text : [nodeData.text || ''];
+        paragraphs.filter(Boolean).forEach(text => {
+          const p = document.createElement('p');
+          p.className = 'feature-text';
+          p.textContent = text;
+          element.appendChild(p);
+        });
+
+        if (!isArticle) renderImages();
+
+        if (nodeData.embed && nodeData.embed.type === 'bandcamp') {
+          const embedId = nodeData.embed.albumId || nodeData.embed.trackId;
+          const embedKind = nodeData.embed.albumId ? 'album' : 'track';
+          if (embedId) {
+            const wrap = document.createElement('div');
+            wrap.className = 'feature-embed';
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://bandcamp.com/EmbeddedPlayer/${embedKind}=${embedId}/size=large/bgcol=086592/linkcol=ffffff/tracklist=false/artwork=none/`;
+            iframe.style.border = '0';
+            iframe.style.width = '100%';
+            iframe.style.height = '120px';
+            iframe.setAttribute('seamless', '');
+            iframe.setAttribute('loading', 'lazy');
+            iframe.title = `${nodeData.content || 'Bandcamp'} — Bandcamp`;
+            wrap.appendChild(iframe);
+            element.appendChild(wrap);
+          }
         }
 
         if (Array.isArray(nodeData.links) && nodeData.links.length) {
