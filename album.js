@@ -454,7 +454,7 @@
         iframe.setAttribute('allowfullscreen', '');
         iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
         iframe.style.width = '100%';
-        iframe.style.height = '152px';
+        iframe.style.height = '120px';
         iframe.style.borderRadius = '12px';
         iframe.style.display = 'block';
         frame.appendChild(iframe);
