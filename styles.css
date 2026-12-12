@@ -406,6 +406,68 @@ body {
   opacity: 0.85;
 }
 
+.feature-cover-link {
+  display: block;
+}
+
+/* Links row (Bandcamp, official site, video...) inside a feature node */
+.feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.feature-link {
+  padding: 6px 14px;
+  border: var(--border-width) solid var(--border-color);
+  background: rgba(8, 101, 146, 0.85);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.feature-link:hover,
+.feature-link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.feature-link:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* Editorial variant for long texts and photo rows (artes visuales) */
+.feature-container.is-article {
+  align-items: stretch;
+  text-align: left;
+}
+
+.feature-container.is-article .feature-title {
+  text-align: left;
+}
+
+.feature-container.is-article .feature-text {
+  max-width: none;
+  margin: 0;
+}
+
+.feature-container.is-article .feature-covers {
+  justify-content: flex-start;
+}
+
+.feature-container.is-article .feature-cover {
+  width: clamp(140px, 22vw, 240px);
+}
+
+.feature-container.is-article .feature-links {
+  justify-content: flex-start;
+}
+
 /* The feature node is wider than the regular gallery nodes */
 .node-item.feature-container {
   max-width: min(96vw, 1000px);
@@ -1514,6 +1576,9 @@ html.ink-grain .page-footer,
 html.ink-grain .image-container,
 html.ink-grain .text-container,
 html.ink-grain .mixed-container,
+html.ink-grain .feature-container,
+html.ink-grain .feature-link,
+html.ink-grain .feature-cover img,
 html.ink-grain .album-cover,
 html.ink-grain .album-title-box,
 html.ink-grain .photo-item,
@@ -1532,7 +1597,8 @@ html.ink-grain .lb-close {
 /* Hover keeps the existing 10% dimming (border-image ignores border-color) */
 html.ink-grain .image-container:hover,
 html.ink-grain .text-container:hover,
-html.ink-grain .mixed-container:hover {
+html.ink-grain .mixed-container:hover,
+html.ink-grain .feature-container:hover {
   border-image-source: url("images/ink-grain-dim.png");
 }
 
@@ -1572,7 +1638,8 @@ html.ink-grain .bio-figure {
 html.ink-grain .bio-node,
 html.ink-grain .text-container,
 html.ink-grain .image-container,
-html.ink-grain .mixed-container {
+html.ink-grain .mixed-container,
+html.ink-grain .feature-container {
   /* Same blue as the page over the same blue: visually identical, but the
      connector lines behind the nodes no longer show through the text. */
   background-color: #086592;

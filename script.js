@@ -192,6 +192,9 @@ class LinearConnector {
       } else if (nodeData.type === 'feature') {
         element = document.createElement('div');
         element.className = 'feature-container node-item';
+        if (nodeData.featureClass) {
+          nodeData.featureClass.split(/\s+/).filter(Boolean).forEach(cls => element.classList.add(cls));
+        }
         element.setAttribute('tabindex', '0');
         element.setAttribute('role', 'region');
         element.setAttribute('aria-label', nodeData.label || nodeData.content || '');
@@ -226,7 +229,17 @@ class LinearConnector {
               img.width = item.width;
               img.height = item.height;
             }
-            figure.appendChild(img);
+            if (item.full) {
+              const a = document.createElement('a');
+              a.className = 'feature-cover-link';
+              a.href = item.full;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.appendChild(img);
+              figure.appendChild(a);
+            } else {
+              figure.appendChild(img);
+            }
             if (item.caption) {
               const caption = document.createElement('figcaption');
               caption.textContent = item.caption;
@@ -235,6 +248,23 @@ class LinearConnector {
             row.appendChild(figure);
           });
           element.appendChild(row);
+        }
+
+        if (Array.isArray(nodeData.links) && nodeData.links.length) {
+          const linksRow = document.createElement('div');
+          linksRow.className = 'feature-links';
+          nodeData.links.forEach(linkData => {
+            const a = document.createElement('a');
+            a.className = 'feature-link';
+            a.href = linkData.href;
+            a.textContent = linkData.label || linkData.href;
+            if (/^https?:\/\//.test(linkData.href)) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            linksRow.appendChild(a);
+          });
+          element.appendChild(linksRow);
         }
 
       } else if (nodeData.type === 'embed') {

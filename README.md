@@ -207,9 +207,11 @@ window.galleryConfig = {
 | `id` | Yes | Unique identifier (used for connections) |
 | `content` | For text | The text to display |
 | `link` | No | Makes a text or image node a link |
-| `large` | No (text) | Renders a larger text/link node (e.g. `Peyote asesino` on Discos) |
+| `large` | No (text) | Renders a larger text/link node |
 | `text` | No (feature) | Intro paragraph (string or array of paragraphs) |
-| `images` | No (feature) | `[{ src, alt, caption, width, height }]` covers shown in a row |
+| `images` | No (feature) | `[{ src, full, alt, caption, width, height }]` images shown in a row (`full` opens in a new tab) |
+| `links` | No (feature) | `[{ href, label }]` row of boxed links (Bandcamp, official site...) |
+| `featureClass` | No (feature) | Extra CSS classes, e.g. `is-article` for long left-aligned texts |
 | `colSpan` | No (layout) | Number of grid columns the node spans |
 | `src` | For images | Image URL |
 | `alt` | For images | Image alt text |
@@ -240,12 +242,13 @@ DEV/Carlos Casacuberta/
 ├── inicio.html      # Home (connected gallery)
 ├── albumes.html     # Discos (connected gallery)
 ├── peyote.html      # Peyote Asesino (feature node + website link)
+├── artes-visuales.html # Música para artes visuales (feature nodes)
 ├── album.html       # Album detail page (album.html?id=<key>)
 ├── bio.html         # Bio + CV
 ├── proyectos.html   # Proyectos
 ├── script.js        # Gallery logic
 ├── styles.css       # Styling
-├── .nojekyll        # Lets GitHub Pages serve files whose names start with "_" (e.g. the bio photo)
+├── .nojekyll        # Lets GitHub Pages serve files whose names start with "_"
 └── tools/           # Image build script
 ```
 
