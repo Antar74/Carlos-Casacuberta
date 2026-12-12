@@ -184,6 +184,35 @@
     };
   }
 
+  // Returns { src } for a valid Spotify embed, or null.
+  function parseSpotify(value) {
+    const raw = (value || '').trim();
+    if (!raw) return null;
+
+    let src = raw;
+
+    if (raw.charAt(0) === '<') {
+      const doc = new DOMParser().parseFromString(raw, 'text/html');
+      const frame = doc.querySelector('iframe');
+      if (!frame) return null;
+      src = frame.getAttribute('src') || '';
+    }
+
+    let url;
+    try {
+      url = new URL(src, location.href);
+    } catch (e) {
+      return null;
+    }
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== 'https:' || host !== 'open.spotify.com') return null;
+    if (!url.pathname.startsWith('/embed/')) return null;
+
+    url.searchParams.delete('utm_source');
+    url.searchParams.delete('si');
+    return { src: url.href };
+  }
+
   // ---- Plain-text credits parser -------------------------------------------
   // Turns the contents of albums/<id>.txt into DOM nodes (textContent only, never
   // innerHTML). Structure is auto-detected:
@@ -386,28 +415,57 @@
     if (!cover.complete) cover.addEventListener('load', schedule, { once: true });
   }
 
-  // Bandcamp embed (right after the text, before videos and photos).
-  // Accepts a pasted <iframe> embed code or a bare bandcamp.com URL.
-  // Only src/width/height are read from it; no pasted HTML is inserted.
-  if (typeof album.bandcamp === 'string') {
+  // Players (right after the text, before videos and photos): Bandcamp and,
+  // optionally, Spotify side by side. Accepts pasted <iframe> embed code or a
+  // bare URL. Only src/width/height are read; no pasted HTML is inserted.
+  if (typeof album.bandcamp === 'string' || typeof album.spotify === 'string') {
     const s = section('Escuchar');
-    const embed = parseBandcamp(album.bandcamp);
-    const frame = el('div', 'bandcamp-frame');
-    if (embed) {
-      const iframe = document.createElement('iframe');
-      iframe.src = embed.src;
-      iframe.title = `Bandcamp: ${fullTitle}`;
-      iframe.loading = 'lazy';
-      iframe.setAttribute('frameborder', '0');
-      iframe.setAttribute('seamless', '');
-      iframe.style.width = embed.width;
-      iframe.style.height = embed.height;
-      frame.appendChild(iframe);
-    } else {
-      frame.classList.add('bandcamp-empty');
-      frame.appendChild(el('span', '', 'Reproductor de Bandcamp próximamente'));
+    const players = el('div', 'players-row');
+
+    if (typeof album.bandcamp === 'string') {
+      const embed = parseBandcamp(album.bandcamp);
+      const frame = el('div', 'bandcamp-frame');
+      if (embed) {
+        const iframe = document.createElement('iframe');
+        iframe.src = embed.src;
+        iframe.title = `Bandcamp: ${fullTitle}`;
+        iframe.loading = 'lazy';
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('seamless', '');
+        iframe.style.width = embed.width;
+        iframe.style.height = embed.height;
+        frame.appendChild(iframe);
+      } else {
+        frame.classList.add('bandcamp-empty');
+        frame.appendChild(el('span', '', 'Reproductor de Bandcamp próximamente'));
+      }
+      players.appendChild(frame);
     }
-    s.appendChild(frame);
+
+    if (typeof album.spotify === 'string') {
+      const embed = parseSpotify(album.spotify);
+      const frame = el('div', 'bandcamp-frame spotify-frame');
+      if (embed) {
+        const iframe = document.createElement('iframe');
+        iframe.src = embed.src;
+        iframe.title = `Spotify: ${fullTitle}`;
+        iframe.loading = 'lazy';
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+        iframe.style.width = '100%';
+        iframe.style.height = '152px';
+        iframe.style.borderRadius = '12px';
+        iframe.style.display = 'block';
+        frame.appendChild(iframe);
+      } else {
+        frame.classList.add('bandcamp-empty');
+        frame.appendChild(el('span', '', 'Reproductor de Spotify próximamente'));
+      }
+      players.appendChild(frame);
+    }
+
+    s.appendChild(players);
     root.appendChild(s);
   }
 

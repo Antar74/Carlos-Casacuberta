@@ -272,7 +272,7 @@ Each album page is built from two places:
 
 | What | Where |
 |---|---|
-| Title, year, cover, Bandcamp embed, videos, photos, press | `albums-data.js` (one independent block per album) |
+| Title, year, cover, Bandcamp/Spotify embeds, videos, photos, press | `albums-data.js` (one independent block per album) |
 
 Albums reached from somewhere other than the Discos page can set `parent: 'inicio'`; the hero connector
 then starts at the Inicio button and the Discos nav link is hidden on that page.

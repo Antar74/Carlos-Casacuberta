@@ -275,9 +275,30 @@ body {
 
 /* Focus styles for accessibility */
 .image-container:focus-within,
-.text-container:focus {
+.text-container:focus-within,
+.mixed-container:focus-within {
   outline: 3px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
+}
+
+/* Whole-node links: the entire box is the click target, not just the text */
+.node-hitarea {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: block;
+  border-radius: inherit;
+  font-size: 0;
+  color: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.node-item.is-linked {
+  cursor: pointer;
+}
+
+.node-item.is-linked:hover .description {
+  text-decoration: underline;
 }
 
 /* Image Container Styling */
@@ -315,6 +336,8 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 15px;
+  position: relative;
+  overflow: hidden;
 }
 
 .mixed-container:hover {
@@ -1287,6 +1310,36 @@ body.loaded .loading-indicator {
   display: block;
   max-width: 100%;
   border: 0;
+}
+
+/* Side-by-side players (Bandcamp + Spotify) */
+.players-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.players-row .bandcamp-frame {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.spotify-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .players-row {
+    flex-direction: column;
+  }
+
+  .players-row .bandcamp-frame {
+    flex-basis: auto;
+    width: 100%;
+  }
 }
 
 .bandcamp-empty {

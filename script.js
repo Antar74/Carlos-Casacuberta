@@ -1,4 +1,21 @@
 // Linear Connected Gallery - Modular JavaScript
+
+// Makes the whole node a click target for nodes that have a single link.
+// The visible text/image stays as content; an absolutely positioned anchor
+// covers the node so the entire box behaves like a button.
+function addNodeHitArea(element, link, label) {
+  element.classList.add('is-linked');
+  const a = document.createElement('a');
+  a.className = 'node-hitarea';
+  a.href = link;
+  if (/^https?:\/\//.test(link)) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+  if (label) a.setAttribute('aria-label', label);
+  element.appendChild(a);
+}
+
 class LinearConnector {
   constructor(config = null) {
     this.svg = document.querySelector('.connections-svg');
@@ -62,9 +79,11 @@ class LinearConnector {
         if (nodeData.className) {
           nodeData.className.split(/\s+/).filter(Boolean).forEach(cls => element.classList.add(cls));
         }
-        element.setAttribute('tabindex', '0');
-        element.setAttribute('role', 'region');
-        element.setAttribute('aria-label', nodeData.content);
+        if (!nodeData.link) {
+          element.setAttribute('tabindex', '0');
+          element.setAttribute('role', 'region');
+          element.setAttribute('aria-label', nodeData.content);
+        }
 
         // Text nodes may carry an image shown above the label (e.g. a portrait)
         let imageEl = null;
@@ -99,26 +118,14 @@ class LinearConnector {
           element.classList.add('has-image');
         }
 
+        if (imageEl) element.appendChild(imageEl);
+        const p = document.createElement('p');
+        p.className = 'description';
+        p.textContent = nodeData.content;
+        element.appendChild(p);
+
         if (nodeData.link) {
-          const a = document.createElement('a');
-          a.href = nodeData.link;
-          if (/^https?:\/\//.test(nodeData.link)) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          a.className = 'description node-link';
-          a.textContent = nodeData.content;
-          a.style.textDecoration = 'none';
-          a.style.color = 'inherit';
-          a.style.display = 'block';
-          if (imageEl) element.appendChild(imageEl);
-          element.appendChild(a);
-        } else {
-          if (imageEl) element.appendChild(imageEl);
-          const p = document.createElement('p');
-          p.className = 'description';
-          p.textContent = nodeData.content;
-          element.appendChild(p);
+          addNodeHitArea(element, nodeData.link, nodeData.content);
         }
         
       } else if (nodeData.type === 'image') {
@@ -134,21 +141,13 @@ class LinearConnector {
         img.loading = 'lazy';
         img.decoding = 'async';
         
+        element.appendChild(img);
+
         if (nodeData.link) {
           element.removeAttribute('tabindex');
           element.removeAttribute('role');
           element.removeAttribute('aria-label');
-          const a = document.createElement('a');
-          a.href = nodeData.link;
-          if (/^https?:\/\//.test(nodeData.link)) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          a.className = 'image-link node-link';
-          a.appendChild(img);
-          element.appendChild(a);
-        } else {
-          element.appendChild(img);
+          addNodeHitArea(element, nodeData.link, nodeData.alt || '');
         }
         
       } else if (nodeData.type === 'mixed') {
@@ -190,6 +189,13 @@ class LinearConnector {
           p.className = 'description mixed-text';
           p.textContent = nodeData.text;
           element.appendChild(p);
+        }
+
+        if (nodeData.link) {
+          element.removeAttribute('tabindex');
+          element.removeAttribute('role');
+          element.removeAttribute('aria-label');
+          addNodeHitArea(element, nodeData.link, nodeData.text || (nodeData.image && nodeData.image.alt) || '');
         }
 
       } else if (nodeData.type === 'feature') {

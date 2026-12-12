@@ -18,6 +18,10 @@
 //              - A bare URL (the src alone) also works.
 //              - '' (empty) shows a "Reproductor de Bandcamp próximamente" box.
 //              - Delete the line to hide the section.
+// - spotify  : Optional Spotify embed ("Escuchar"), shown next to Bandcamp:
+//                spotify: '<iframe src="https://open.spotify.com/embed/album/XXXX" ...></iframe>'
+//              - Only the iframe's src is used; it must be an https open.spotify.com/embed/... URL.
+//              - Delete the line to show Bandcamp only.
 // - videos   : [{ title, youtubeId, note }]. Empty youtubeId shows "Video próximamente".
 //              `note` is optional: a short clarification shown under the player.
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
@@ -44,6 +48,7 @@ window.albumsData = {
     year: 2026,
     cover: './images/carlos-interbalnearia.jpg',
     bandcamp: '<iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=3655840525/size=small/bgcol=333333/linkcol=4ec5ec/transparent=true/" seamless><a href="https://littlebutterflyrecords.bandcamp.com/album/interbalnearia">Interbalnearia by Carlos Casacuberta</a></iframe>',
+    spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/20UNeJS70gH8lpkcQ6eXyG?utm_source=generator&si=bba083868fa540f7" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
 
     videos: [
       { title: 'Cerca de nada', youtubeId: 'x88LTEj6FcE' },
