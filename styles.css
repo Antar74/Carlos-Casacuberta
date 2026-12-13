@@ -1331,6 +1331,28 @@ body.loaded .loading-indicator {
   border: 0;
 }
 
+/* Spotify always includes cover art; crop it out so the player matches
+   the Bandcamp one (the iframe is shifted left inside this wrapper). */
+.spotify-crop {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+}
+
+/* Cover the last few pixels of Spotify's artwork edge with the player colour */
+.spotify-crop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: inherit;
+  z-index: 2;
+  pointer-events: none;
+}
+
 @media (max-width: 640px) {
   .players-row {
     flex-direction: column;

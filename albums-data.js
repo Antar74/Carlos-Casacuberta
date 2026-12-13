@@ -21,6 +21,7 @@
 // - spotify  : Optional Spotify embed ("Escuchar"), shown next to Bandcamp:
 //                spotify: '<iframe src="https://open.spotify.com/embed/album/XXXX" ...></iframe>'
 //              - Only the iframe's src is used; it must be an https open.spotify.com/embed/... URL.
+//              - spotifyBg: colour behind the cropped player (sample it from the player background).
 //              - Delete the line to show Bandcamp only.
 // - videos   : [{ title, youtubeId, note }]. Empty youtubeId shows "Video próximamente".
 //              `note` is optional: a short clarification shown under the player.
@@ -49,6 +50,7 @@ window.albumsData = {
     cover: './images/carlos-interbalnearia.jpg',
     bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3655840525/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://littlebutterflyrecords.bandcamp.com/album/interbalnearia">Interbalnearia by Carlos Casacuberta</a></iframe>',
     spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/20UNeJS70gH8lpkcQ6eXyG" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+    spotifyBg: '#305068',
 
     videos: [
       { title: 'Cerca de nada', youtubeId: 'x88LTEj6FcE' },
@@ -75,6 +77,7 @@ window.albumsData = {
     cover: './images/carlos-naturaleza.jpg',
     bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3311724105/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/naturaleza">Naturaleza by Carlos Casacuberta</a></iframe>',
     spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/1vIVupIycq1oUtip02Uzkx" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+    spotifyBg: '#8f2c4f',
 
     videos: [
       { title: 'Lo que merecías', youtubeId: 'cdWt9UQ0Zi8' },
@@ -103,6 +106,7 @@ window.albumsData = {
     cover: './images/carlos-carlos.jpg',
     bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3636774828/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/carlos">:carlos by Carlos Casacuberta</a></iframe>',
     spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/7iULY9NixYVByKi4qMOOiG" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+    spotifyBg: '#4e554e',
 
     videos: [
       { title: 'Donde nunca voy', youtubeId: 'dE7K1nbjLi0' },
@@ -139,6 +143,7 @@ window.albumsData = {
 
     bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>',
     spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/5E9csjwDwgRQavaqFl0xxB" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+    spotifyBg: '#402828',
 
     videos: [
       {

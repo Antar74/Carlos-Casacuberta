@@ -445,7 +445,13 @@
     if (typeof album.spotify === 'string') {
       const embed = parseSpotify(album.spotify);
       const frame = el('div', 'bandcamp-frame spotify-frame');
+      if (album.spotifyBg) frame.style.backgroundColor = album.spotifyBg;
       if (embed) {
+        // Spotify always renders the album artwork. This crop wrapper pushes the
+        // artwork out of view (68px) while keeping the title/controls, so the
+        // player looks consistent with the Bandcamp one (no cover art).
+        const crop = el('div', 'spotify-crop');
+        if (album.spotifyBg) crop.style.backgroundColor = album.spotifyBg;
         const iframe = document.createElement('iframe');
         iframe.src = embed.src;
         iframe.title = `Spotify: ${fullTitle}`;
@@ -453,11 +459,14 @@
         iframe.setAttribute('frameborder', '0');
         iframe.setAttribute('allowfullscreen', '');
         iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-        iframe.style.width = '100%';
+        iframe.style.width = 'calc(100% + 68px)';
+        iframe.style.maxWidth = 'none';
+        iframe.style.marginLeft = '-68px';
         iframe.style.height = '120px';
-        iframe.style.borderRadius = '12px';
+        iframe.style.borderRadius = '0';
         iframe.style.display = 'block';
-        frame.appendChild(iframe);
+        crop.appendChild(iframe);
+        frame.appendChild(crop);
       } else {
         frame.classList.add('bandcamp-empty');
         frame.appendChild(el('span', '', 'Reproductor de Spotify próximamente'));
