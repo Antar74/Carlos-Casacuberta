@@ -171,6 +171,23 @@ layout: [
 | `col` | 1, 2, 3... |
 | `alignSelf` | `'flex-start'`, `'center'`, `'flex-end'`, `'stretch'` |
 
+### Tablet layout (768–1199px)
+
+`layout` is the desktop (3-column) composition. When the grid drops to 2 columns on tablets, `script.js`
+uses `layoutTablet` if the page provides one:
+
+```javascript
+layoutTablet: [
+  { row: 1, col: 1, alignSelf: 'center' },
+  { row: 1, col: 2, alignSelf: 'center' },
+  { row: 2, col: 1, colSpan: 2, alignSelf: 'center' }
+]
+```
+
+It accepts the same properties as `layout` (`row`, `col`, `colSpan`, `alignSelf`). Without `layoutTablet`,
+an explicit layout is kept only if its columns fit in 2 (or use `colSpan >= 2` for full width); otherwise
+the automatic 2-column layout is used. Mobile (<768px) always stacks in one column.
+
 ---
 
 ## Complete Example

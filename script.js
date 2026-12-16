@@ -350,15 +350,12 @@ class LinearConnector {
     
     const nodeCount = this.config.nodes.length;
     const layout = this.config.layout || [];
-    
-    if (layout.length >= nodeCount) {
-      this.explicitLayout = true;
-      return;
-    }
-    
-    this.explicitLayout = false;
+
+    // Always keep a generated layout as a fallback. Explicit layouts are used
+    // when they fit the current column count (or a layoutTablet is provided).
+    this.explicitLayout = layout.length >= nodeCount;
     this.autoLayout = [];
-    
+
     const screenWidth = window.innerWidth;
     let cols = 3;
     if (screenWidth < 768) cols = 1;
@@ -425,9 +422,30 @@ class LinearConnector {
       return;
     }
     
-    if (this.explicitLayout && this.config.layout) {
+    const config = this.config || {};
+    const desktopLayout = Array.isArray(config.layout) && config.layout.length >= this.nodes.length
+      ? config.layout
+      : null;
+    const tabletLayout = Array.isArray(config.layoutTablet) && config.layoutTablet.length >= this.nodes.length
+      ? config.layoutTablet
+      : null;
+    const layoutFitsCols = (layout) => layout.every(item => {
+      if (!item) return true;
+      if (item.colSpan && item.colSpan >= cols) return true;
+      return (item.col + (item.colSpan || 1) - 1) <= cols;
+    });
+
+    let activeLayout = null;
+    if (cols === 3) {
+      activeLayout = desktopLayout;
+    } else if (cols === 2) {
+      if (tabletLayout) activeLayout = tabletLayout;
+      else if (desktopLayout && layoutFitsCols(desktopLayout)) activeLayout = desktopLayout;
+    }
+
+    if (activeLayout) {
       this.nodes.forEach((node, index) => {
-        const layout = this.config.layout[index];
+        const layout = activeLayout[index];
         if (layout) {
           node.element.style.gridRow = layout.row;
           if (layout.colSpan) {
