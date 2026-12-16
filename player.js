@@ -1,7 +1,7 @@
 // Persistent site-wide APlayer. Lives immediately before the footer and is never
 // destroyed during SPA navigation, so audio keeps playing across album pages.
 // Exposed as window.CarlosPlayer.init() / setAlbum(albumKey) / playTrack(albumKey, index)
-// / syncVisibility(pageFile).
+// / syncVisibility(pageFile) / syncTrackIndicators().
 (function () {
   let ap = null;
   let wrapper = null;
@@ -65,20 +65,36 @@
     });
     if (ap && ap.audio) ap.audio.preload = 'metadata';
     if (ap && ap.on) {
-      // Starting APlayer stops any Bandcamp embed that is currently playing.
-      ap.on('play', () => stopBandcampPlayers());
+      // Starting APlayer stops any Bandcamp or YouTube player that is playing.
+      ap.on('play', () => {
+        stopMediaPlayers();
+        lastActiveMedia = null;
+      });
+      ['play', 'pause', 'ended', 'listswitch', 'listclear', 'listadd', 'listremove']
+        .forEach(ev => ap.on(ev, syncTrackIndicators));
     }
   }
 
-  function bandcampIframes() {
-    return Array.from(document.querySelectorAll('iframe'))
-      .filter(frame => /bandcamp\.com\/EmbeddedPlayer/.test(frame.src || ''));
+  const interactedMedia = new Set();
+  let mediaFocusWatcher = false;
+  let lastActiveMedia = null;
+
+  function isMediaIframe(el) {
+    if (!el || el.tagName !== 'IFRAME') return false;
+    const src = el.src || '';
+    return /bandcamp\.com\/EmbeddedPlayer/.test(src) ||
+      /^https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)\/embed\//i.test(src);
   }
 
-  // Reloading a Bandcamp iframe stops its audio (it is cross-origin, so this is
-  // the only way to stop it from the parent page).
-  function stopBandcampPlayers(except) {
-    bandcampIframes().forEach(frame => {
+  // Reloading a cross-origin media iframe stops whatever it is playing.
+  // Only iframes that were actually interacted with are reloaded, so lazy
+  // YouTube embeds that were never clicked are not loaded unnecessarily.
+  function stopMediaPlayers(except) {
+    interactedMedia.forEach(frame => {
+      if (!frame.isConnected) {
+        interactedMedia.delete(frame);
+        return;
+      }
       if (frame === except) return;
       try {
         frame.src = frame.src;
@@ -90,39 +106,35 @@
     if (ap && ap.audio && !ap.audio.paused) ap.pause();
   }
 
-  let bandcampFocusWatcher = false;
-  let lastActiveBandcamp = null;
-
-  // Clicking inside a Bandcamp iframe focuses it in the parent document.
-  // Pause APlayer and stop any other Bandcamp player, but leave the clicked
-  // one alone so its play action is not interrupted.
-  function handleBandcampFocus() {
+  // Clicking inside a Bandcamp or YouTube iframe focuses it in the parent
+  // document. Pause APlayer and stop any other media player, but leave the
+  // clicked one alone so its play action is not interrupted.
+  function handleMediaFocus() {
     const el = document.activeElement;
-    const isBandcamp = el && el.tagName === 'IFRAME' &&
-      /bandcamp\.com\/EmbeddedPlayer/.test(el.src || '');
-    if (!isBandcamp) {
-      lastActiveBandcamp = null;
+    if (!isMediaIframe(el)) {
+      lastActiveMedia = null;
       return;
     }
-    if (el === lastActiveBandcamp) return;
-    lastActiveBandcamp = el;
+    if (el === lastActiveMedia) return;
+    lastActiveMedia = el;
+    interactedMedia.add(el);
     pauseAPlayer();
-    stopBandcampPlayers(el);
+    stopMediaPlayers(el);
   }
 
   function init() {
     ensureWrapper();
-    if (bandcampFocusWatcher) return;
-    bandcampFocusWatcher = true;
+    if (mediaFocusWatcher) return;
+    mediaFocusWatcher = true;
 
     // Window blur catches the first click into an iframe immediately; the
-    // interval also catches moving focus directly from one Bandcamp iframe to
+    // interval also catches moving focus directly from one media iframe to
     // another (where the parent window was already blurred).
     window.addEventListener('blur', () => {
       if (document.hidden) return;
-      setTimeout(handleBandcampFocus, 0);
+      setTimeout(handleMediaFocus, 0);
     });
-    setInterval(handleBandcampFocus, 250);
+    setInterval(handleMediaFocus, 250);
   }
 
   function setAlbum(albumKey) {
@@ -131,7 +143,7 @@
 
     const tracks = tracksFor(album);
     // No local audio for this release (e.g. Campo de espigas): leave any
-    // current playback untouched and keep the page's external links.
+    // current playback untouched.
     if (!tracks.length) return;
 
     albumVisited = true;
@@ -177,6 +189,25 @@
     const album = (window.albumsData || {})[albumKey];
     const track = album && Array.isArray(album.tracks) ? album.tracks[trackIndex] : null;
     return track ? audioBase() + track.file : null;
+  }
+
+  // Marks the "Escuchar" track link for the track currently playing, so its
+  // small sound icon is shown only while that track is actually playing.
+  function syncTrackIndicators() {
+    const links = document.querySelectorAll('.track-link');
+    if (!links.length) return;
+
+    const playing = !!(ap && ap.audio && !ap.audio.paused && !ap.audio.ended);
+    const current = playing && ap.list && ap.list.audios[ap.list.index]
+      ? ap.list.audios[ap.list.index].url
+      : null;
+
+    links.forEach(link => {
+      const albumKey = link.getAttribute('data-album');
+      const index = parseInt(link.getAttribute('data-track-index'), 10);
+      const url = albumKey !== null && !Number.isNaN(index) ? trackUrl(albumKey, index) : null;
+      link.classList.toggle('is-playing', !!(playing && url && url === current));
+    });
   }
 
   // Used by the "Lista de temas" links on the album page. An explicit click
@@ -225,6 +256,7 @@
     setAlbum: setAlbum,
     playTrack: playTrack,
     syncVisibility: syncVisibility,
+    syncTrackIndicators: syncTrackIndicators,
     get aplayer() { return ap; }
   };
 })();

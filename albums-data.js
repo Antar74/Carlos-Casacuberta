@@ -14,11 +14,9 @@
 // - tracks   : audio playlist for the site's persistent APlayer (album pages).
 //              [{ name, file }] where `file` is relative to window.CARLOS_AUDIO_BASE
 //              (see audio-config.js), e.g. 'interbalnearia/01-cerca-de-nada.mp3'.
-//              Omit for albums with no audio (those show external links only).
-// - bandcampUrl / spotifyUrl : external listening links ("Escuchar" section).
-//              Shown as small links on the album page; useful for albums without tracks.
-// - bandcampEmbed : optional small Bandcamp player in "Escuchar", e.g. { trackId: 1118379649 }.
-//              Used for releases that have no local audio tracks (Campo de espigas).
+//              Omit for albums with no audio (no track list is rendered).
+// - bandcampEmbed : optional small Bandcamp player, same style as the Artes
+//              Visuales feature embeds, e.g. { trackId: 1118379649 } (Campo de espigas).
 // - videos   : [{ title, youtubeId, note }]. Empty youtubeId shows "Video próximamente".
 //              `note` is optional: a short clarification shown under the player.
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
@@ -44,8 +42,6 @@ window.albumsData = {
     title: 'Interbalnearia',
     year: 2026,
     cover: './images/carlos-interbalnearia.jpg',
-    bandcampUrl: 'https://littlebutterflyrecords.bandcamp.com/album/interbalnearia',
-    spotifyUrl: 'https://open.spotify.com/album/20UNeJS70gH8lpkcQ6eXyG',
     tracks: [
       { name: 'Cerca de nada', file: 'interbalnearia/01-cerca-de-nada.mp3' },
       { name: 'Divina razón', file: 'interbalnearia/02-divina-razon.mp3' },
@@ -82,8 +78,6 @@ window.albumsData = {
     title: 'Naturaleza',
     year: 2013,
     cover: './images/carlos-naturaleza.jpg',
-    bandcampUrl: 'https://carloscasacuberta.bandcamp.com/album/naturaleza',
-    spotifyUrl: 'https://open.spotify.com/album/1vIVupIycq1oUtip02Uzkx',
     tracks: [
       { name: 'Ninguna parte', file: 'naturaleza/01-ninguna-parte.mp3' },
       { name: 'Lo que merecías', file: 'naturaleza/02-lo-que-merecias.mp3' },
@@ -122,8 +116,6 @@ window.albumsData = {
     title: ':carlos',
     year: 2005,
     cover: './images/carlos-carlos.jpg',
-    bandcampUrl: 'https://carloscasacuberta.bandcamp.com/album/carlos',
-    spotifyUrl: 'https://open.spotify.com/album/7iULY9NixYVByKi4qMOOiG',
     tracks: [
       { name: 'Donde nunca voy', file: 'carlos/01-donde-nunca-voy.mp3' },
       { name: 'Alguien', file: 'carlos/02-alguien.mp3' },
@@ -172,12 +164,8 @@ window.albumsData = {
     // comes from the Inicio button and the Discos link is hidden.
     parent: 'inicio',
 
-    bandcampUrl: 'https://carloscasacuberta.bandcamp.com/track/campo-de-espigas',
-    spotifyUrl: 'https://open.spotify.com/album/5E9csjwDwgRQavaqFl0xxB',
-    // No local audio files for this release: no tracks array; use a small
-    // Bandcamp player plus the external links.
+    // No local audio files for this release: no tracks array.
     bandcampEmbed: { trackId: 1118379649 },
-
     videos: [
       {
         title: 'Alcira y el campo de espigas. Película completa',

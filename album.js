@@ -194,7 +194,9 @@
     // Heading followed by more lines in the same block
     const h = headingText(lines[0]);
     if (h !== null) {
-      out.appendChild(el('h3', 'credits-heading', h));
+      // The track list heading is shown as "Escuchar" on album pages.
+      const heading = /^lista de temas$/i.test(h) ? 'Escuchar' : h;
+      out.appendChild(el('h3', 'credits-heading', heading));
       renderBlock(lines.slice(1), out);
       return;
     }
@@ -234,13 +236,13 @@
     return out;
   }
 
-  // Turns each item of the "Lista de temas" numbered list into a link that
-  // selects that track in the persistent player (without autoplay when paused).
+  // Turns each item of the "Escuchar" numbered list into a link that switches
+  // the persistent player to that track and starts playback.
   function linkTrackList(scope, album, albumKey) {
     if (!album || !Array.isArray(album.tracks) || !album.tracks.length) return;
 
     const heading = Array.from(scope.querySelectorAll('.credits-heading'))
-      .find(h => /^lista de temas/i.test(h.textContent.trim()));
+      .find(h => /^(lista de temas|escuchar)$/i.test(h.textContent.trim()));
     if (!heading) return;
 
     let list = heading.nextElementSibling;
@@ -258,8 +260,20 @@
       const a = document.createElement('a');
       a.className = 'track-link';
       a.href = '#';
-      a.textContent = text;
+      a.setAttribute('data-album', albumKey);
       a.setAttribute('data-track-index', String(index));
+
+      const name = document.createElement('span');
+      name.className = 'track-name';
+      name.textContent = text;
+      a.appendChild(name);
+
+      const icon = document.createElement('span');
+      icon.className = 'track-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>';
+      a.appendChild(icon);
+
       a.addEventListener('click', event => {
         event.preventDefault();
         if (window.CarlosPlayer && window.CarlosPlayer.playTrack) {
@@ -268,6 +282,10 @@
       });
       li.appendChild(a);
     });
+
+    if (window.CarlosPlayer && window.CarlosPlayer.syncTrackIndicators) {
+      window.CarlosPlayer.syncTrackIndicators();
+    }
   }
 
   function render(albumId) {
@@ -405,49 +423,10 @@
     });
   }
 
-  // External listening links (Bandcamp, Spotify) and, for releases without
-  // local audio (Campo de espigas), a small Bandcamp player. Other albums play
-  // in the site-wide APlayer just before the footer.
-  const external = [];
-  if (album.bandcampUrl) external.push({ label: 'Bandcamp', href: album.bandcampUrl });
-  if (album.spotifyUrl) external.push({ label: 'Spotify', href: album.spotifyUrl });
-  const bandcampEmbed = album.bandcampEmbed && album.bandcampEmbed.trackId;
-  if (external.length || bandcampEmbed) {
-    const s = section('Escuchar');
-
-    if (bandcampEmbed) {
-      const wrap = el('div', 'album-bandcamp');
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://bandcamp.com/EmbeddedPlayer/track=${album.bandcampEmbed.trackId}/size=small/bgcol=086592/linkcol=ffffff/transparent=true/`;
-      iframe.style.border = '0';
-      iframe.style.width = '100%';
-      iframe.style.height = '42px';
-      iframe.setAttribute('seamless', '');
-      iframe.setAttribute('loading', 'lazy');
-      iframe.title = `Bandcamp: ${album.title}`;
-      wrap.appendChild(iframe);
-      s.appendChild(wrap);
-    }
-
-    if (external.length) {
-      const row = el('div', 'listen-links');
-      external.forEach(item => {
-        const a = el('a', 'listen-link', item.label);
-        a.href = item.href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        row.appendChild(a);
-      });
-      s.appendChild(row);
-    }
-
-    root.appendChild(s);
-  }
-
-  // Credits: text loaded from albums/<id>.txt (or album.textFile). No section
-  // heading: the text starts directly with its "Lista de temas". The section keeps
-  // its place in the page and is filled in when the file arrives. If the file is
-  // empty it is removed; if it fails, a short note is shown.
+  // Credits: text loaded from albums/<id>.txt (or album.textFile). The track
+  // list heading ("Lista de temas" in the text) is shown as "Escuchar". The
+  // section keeps its place in the page and is filled in when the file arrives.
+  // If the file is empty it is removed; if it fails, a short note is shown.
   if (album.textFile !== false) {
     const s = el('section', 'album-section album-credits');
     s.hidden = true;
@@ -473,6 +452,22 @@
         s.appendChild(el('p', 'credits-block credits-missing', 'Texto no disponible.'));
         s.hidden = false;
       });
+  }
+
+  // Small Bandcamp player, same style as the Artes Visuales feature embeds,
+  // placed after the text and before the videos (Campo de espigas).
+  if (album.bandcampEmbed && album.bandcampEmbed.trackId) {
+    const wrap = el('div', 'feature-embed');
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://bandcamp.com/EmbeddedPlayer/track=${album.bandcampEmbed.trackId}/size=small/bgcol=086592/linkcol=ffffff/transparent=true/`;
+    iframe.style.border = '0';
+    iframe.style.width = '100%';
+    iframe.style.height = '42px';
+    iframe.setAttribute('seamless', '');
+    iframe.setAttribute('loading', 'lazy');
+    iframe.title = `Bandcamp: ${album.title}`;
+    wrap.appendChild(iframe);
+    root.appendChild(wrap);
   }
 
   // Videos

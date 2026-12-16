@@ -1297,48 +1297,6 @@ body.loaded .loading-indicator {
   }
 }
 
-/* Album external listening links (Bandcamp / Spotify) */
-.listen-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.listen-link {
-  padding: 6px 14px;
-  border: var(--border-width) solid var(--border-color);
-  background: rgba(8, 101, 146, 0.85);
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.listen-link:hover,
-.listen-link:focus-visible {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-1px);
-}
-
-.listen-link:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 2px;
-}
-
-/* Small Bandcamp player on album pages (e.g. Campo de espigas) */
-.album-bandcamp {
-  max-width: 500px;
-  margin-bottom: 0.9rem;
-  line-height: 0;
-}
-
-.album-bandcamp iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-}
-
 /* Persistent APlayer: sticky bar immediately before the footer */
 .persistent-player {
   position: sticky;
@@ -1487,6 +1445,31 @@ body.loaded .loading-indicator {
 .credits-list .track-link:focus-visible {
   outline: 3px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
+}
+
+/* Small sound icon shown only next to the track currently playing */
+.credits-list .track-link .track-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.5em;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.credits-list .track-link.is-playing .track-icon {
+  display: inline-flex;
+}
+
+.credits-list .track-link .track-icon svg {
+  display: block;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.credits-list .track-link:hover .track-icon,
+.credits-list .track-link:focus-visible .track-icon {
+  color: #fff;
 }
 
 /* Film credits, shown after a film video */
@@ -1778,7 +1761,6 @@ html.ink-grain .feature-cover img,
 html.ink-grain .album-cover,
 html.ink-grain .album-title-box,
 html.ink-grain .photo-item,
-html.ink-grain .listen-link,
 html.ink-grain .persistent-player,
 html.ink-grain .credits-song,
 html.ink-grain .bio-node,
@@ -1864,7 +1846,6 @@ html.ink-grain .bio-node::before {
   html.ink-grain .album-cover,
   html.ink-grain .album-title-box,
   html.ink-grain .photo-item,
-  html.ink-grain .listen-link,
   html.ink-grain .persistent-player,
   html.ink-grain .credits-song,
   html.ink-grain .bio-node,
@@ -1897,7 +1878,6 @@ html.ink-grain .bio-node::before {
   html.ink-grain .album-cover,
   html.ink-grain .album-title-box,
   html.ink-grain .photo-item,
-  html.ink-grain .listen-link,
   html.ink-grain .persistent-player,
   html.ink-grain .credits-song,
   html.ink-grain .bio-node,
