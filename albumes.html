@@ -7,9 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/aplayer/APlayer.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="page-content">
   <header class="page-header">
     <h1 class="site-title">Carlos Casacuberta / Discos</h1>
     <nav class="header-nav">
@@ -27,7 +29,9 @@
     </div>
   </main>
   
-  <footer class="page-footer">
+    </div>
+
+<footer class="page-footer">
     <p class="footer-text">Montevideo 2026</p>
     <nav class="footer-social" aria-label="Redes y contacto">
       <a class="footer-icon" href="https://www.instagram.com/c_casacuberta/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
@@ -83,7 +87,14 @@
       ]
     };
   </script>
+  <script src="audio-config.js"></script>
+  <script src="albums-data.js"></script>
+  <script src="vendor/aplayer/APlayer.min.js"></script>
   <script src="script.js"></script>
+  <script src="bio.js"></script>
+  <script src="album.js"></script>
+  <script src="player.js"></script>
   <script src="grain.js"></script>
+  <script src="router.js"></script>
 </body>
 </html>

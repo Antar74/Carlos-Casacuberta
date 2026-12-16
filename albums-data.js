@@ -11,18 +11,14 @@
 //              plain text, pasted as-is. See DEV/README.md for the auto-detected format.
 //              (Optional: a short text: ['paragraph', ...] here shows beside the cover.)
 //              (Optional: textFile: 'other/path.txt' to use another file, or textFile: false to hide the section.)
-// - bandcamp : Bandcamp embed ("Escuchar"), shown after the hero and before Créditos/videos/photos.
-//              Paste the full embed code from Bandcamp (Share / Embed -> Embed this album):
-//                bandcamp: '<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=XXXX/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=none/transparent=true/" seamless></iframe>'
-//              - Only the iframe's src, width and height are used; src must be an https bandcamp.com URL.
-//              - A bare URL (the src alone) also works.
-//              - '' (empty) shows a "Reproductor de Bandcamp próximamente" box.
-//              - Delete the line to hide the section.
-// - spotify  : Optional Spotify embed ("Escuchar"), shown next to Bandcamp:
-//                spotify: '<iframe src="https://open.spotify.com/embed/album/XXXX" ...></iframe>'
-//              - Only the iframe's src is used; it must be an https open.spotify.com/embed/... URL.
-//              - spotifyBg: colour behind the cropped player (sample it from the player background).
-//              - Delete the line to show Bandcamp only.
+// - tracks   : audio playlist for the site's persistent APlayer (album pages).
+//              [{ name, file }] where `file` is relative to window.CARLOS_AUDIO_BASE
+//              (see audio-config.js), e.g. 'interbalnearia/01-cerca-de-nada.mp3'.
+//              Omit for albums with no audio (those show external links only).
+// - bandcampUrl / spotifyUrl : external listening links ("Escuchar" section).
+//              Shown as small links on the album page; useful for albums without tracks.
+// - bandcampEmbed : optional small Bandcamp player in "Escuchar", e.g. { trackId: 1118379649 }.
+//              Used for releases that have no local audio tracks (Campo de espigas).
 // - videos   : [{ title, youtubeId, note }]. Empty youtubeId shows "Video próximamente".
 //              `note` is optional: a short clarification shown under the player.
 //              Use as many as you need; empty array [] (or delete the line) hides the section.
@@ -48,9 +44,20 @@ window.albumsData = {
     title: 'Interbalnearia',
     year: 2026,
     cover: './images/carlos-interbalnearia.jpg',
-    bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3655840525/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://littlebutterflyrecords.bandcamp.com/album/interbalnearia">Interbalnearia by Carlos Casacuberta</a></iframe>',
-    spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/20UNeJS70gH8lpkcQ6eXyG" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
-    spotifyBg: '#305068',
+    bandcampUrl: 'https://littlebutterflyrecords.bandcamp.com/album/interbalnearia',
+    spotifyUrl: 'https://open.spotify.com/album/20UNeJS70gH8lpkcQ6eXyG',
+    tracks: [
+      { name: 'Cerca de nada', file: 'interbalnearia/01-cerca-de-nada.mp3' },
+      { name: 'Divina razón', file: 'interbalnearia/02-divina-razon.mp3' },
+      { name: 'Otra fase', file: 'interbalnearia/03-otra-fase.mp3' },
+      { name: 'Errantes', file: 'interbalnearia/04-errantes.mp3' },
+      { name: 'Donde ya no estás', file: 'interbalnearia/05-donde-ya-no-estas.mp3' },
+      { name: 'La noche se está por ir', file: 'interbalnearia/06-la-noche-se-esta-por-ir.mp3' },
+      { name: 'Alimento del amor', file: 'interbalnearia/07-alimento-del-amor.mp3' },
+      { name: 'Decir adiós', file: 'interbalnearia/08-decir-adios.mp3' },
+      { name: 'Hoy porque sí', file: 'interbalnearia/09-hoy-porque-si.mp3' },
+      { name: 'Jazmín', file: 'interbalnearia/10-jazmin.mp3' }
+    ],
 
     videos: [
       { title: 'Cerca de nada', youtubeId: 'x88LTEj6FcE' },
@@ -75,9 +82,20 @@ window.albumsData = {
     title: 'Naturaleza',
     year: 2013,
     cover: './images/carlos-naturaleza.jpg',
-    bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3311724105/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/naturaleza">Naturaleza by Carlos Casacuberta</a></iframe>',
-    spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/1vIVupIycq1oUtip02Uzkx" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
-    spotifyBg: '#8f2c4f',
+    bandcampUrl: 'https://carloscasacuberta.bandcamp.com/album/naturaleza',
+    spotifyUrl: 'https://open.spotify.com/album/1vIVupIycq1oUtip02Uzkx',
+    tracks: [
+      { name: 'Ninguna parte', file: 'naturaleza/01-ninguna-parte.mp3' },
+      { name: 'Lo que merecías', file: 'naturaleza/02-lo-que-merecias.mp3' },
+      { name: 'Naturaleza', file: 'naturaleza/03-naturaleza.mp3' },
+      { name: 'No te vas a morir', file: 'naturaleza/04-no-te-vas-a-morir.mp3' },
+      { name: 'Por un día', file: 'naturaleza/05-por-un-dia.mp3' },
+      { name: 'Cuando ya no quede luz', file: 'naturaleza/06-cuando-ya-no-quede-luz.mp3' },
+      { name: 'Próximo vuelo', file: 'naturaleza/07-proximo-vuelo.mp3' },
+      { name: 'Punto fijo', file: 'naturaleza/08-punto-fijo.mp3' },
+      { name: 'Visita', file: 'naturaleza/09-visita.mp3' },
+      { name: 'Que no sea todo', file: 'naturaleza/10-que-no-sea-todo.mp3' }
+    ],
 
     videos: [
       { title: 'Lo que merecías', youtubeId: 'cdWt9UQ0Zi8' },
@@ -104,9 +122,22 @@ window.albumsData = {
     title: ':carlos',
     year: 2005,
     cover: './images/carlos-carlos.jpg',
-    bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3636774828/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/album/carlos">:carlos by Carlos Casacuberta</a></iframe>',
-    spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/7iULY9NixYVByKi4qMOOiG" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
-    spotifyBg: '#4e554e',
+    bandcampUrl: 'https://carloscasacuberta.bandcamp.com/album/carlos',
+    spotifyUrl: 'https://open.spotify.com/album/7iULY9NixYVByKi4qMOOiG',
+    tracks: [
+      { name: 'Donde nunca voy', file: 'carlos/01-donde-nunca-voy.mp3' },
+      { name: 'Alguien', file: 'carlos/02-alguien.mp3' },
+      { name: 'Luna Tucumana', file: 'carlos/03-luna-tucumana.mp3' },
+      { name: 'El color del cristal', file: 'carlos/04-el-color-del-cristal.mp3' },
+      { name: 'Casi sin pensar', file: 'carlos/05-casi-sin-pensar.mp3' },
+      { name: 'No vas a llorar', file: 'carlos/06-no-vas-a-llorar.mp3' },
+      { name: 'Cuatro palabras', file: 'carlos/07-cuatro-palabras.mp3' },
+      { name: 'Otro cielo', file: 'carlos/08-otro-cielo.mp3' },
+      { name: 'La primera vez', file: 'carlos/09-la-primera-vez.mp3' },
+      { name: 'Cuando vuelvas', file: 'carlos/10-cuando-vuelvas.mp3' },
+      { name: 'Además', file: 'carlos/11-ademas.mp3' },
+      { name: 'Estrella Fugaz', file: 'carlos/12-estrella-fugaz.mp3' }
+    ],
 
     videos: [
       { title: 'Donde nunca voy', youtubeId: 'dE7K1nbjLi0' },
@@ -141,9 +172,11 @@ window.albumsData = {
     // comes from the Inicio button and the Discos link is hidden.
     parent: 'inicio',
 
-    bandcamp: '<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/track=1118379649/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://carloscasacuberta.bandcamp.com/track/campo-de-espigas">Campo de espigas by Carlos Casacuberta/ Ana Prada</a></iframe>',
-    spotify: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/5E9csjwDwgRQavaqFl0xxB" width="100%" height="120" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
-    spotifyBg: '#402828',
+    bandcampUrl: 'https://carloscasacuberta.bandcamp.com/track/campo-de-espigas',
+    spotifyUrl: 'https://open.spotify.com/album/5E9csjwDwgRQavaqFl0xxB',
+    // No local audio files for this release: no tracks array; use a small
+    // Bandcamp player plus the external links.
+    bandcampEmbed: { trackId: 1118379649 },
 
     videos: [
       {

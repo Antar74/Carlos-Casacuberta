@@ -1,9 +1,8 @@
-// Renders album.html?id=<key> from window.albumsData
+// Renders an album page from window.albumsData.
+// SPA-friendly: exposed as window.CarlosAlbum.render(id)/destroy().
 (function () {
-  const root = document.getElementById('album-root');
-  const data = window.albumsData || {};
-  const id = new URLSearchParams(window.location.search).get('id');
-  const album = id && Object.prototype.hasOwnProperty.call(data, id) ? data[id] : null;
+  let disposers = [];
+  let renderToken = 0;
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -148,71 +147,6 @@
     return { dialog, open };
   }
 
-  // Returns { src, width, height } for a valid Bandcamp embed, or null.
-  function parseBandcamp(value) {
-    const raw = (value || '').trim();
-    if (!raw) return null;
-
-    let src = raw;
-    let width = '';
-    let height = '';
-
-    if (raw.charAt(0) === '<') {
-      const doc = new DOMParser().parseFromString(raw, 'text/html');
-      const frame = doc.querySelector('iframe');
-      if (!frame) return null;
-      src = frame.getAttribute('src') || '';
-      width = frame.getAttribute('width') || frame.style.width || '';
-      height = frame.getAttribute('height') || frame.style.height || '';
-    }
-
-    let url;
-    try {
-      url = new URL(src);
-    } catch (e) {
-      return null;
-    }
-    const host = url.hostname.toLowerCase();
-    const isBandcamp = host === 'bandcamp.com' || host.endsWith('.bandcamp.com');
-    if (url.protocol !== 'https:' || !isBandcamp) return null;
-
-    const size = v => (/^\d+(\.\d+)?(px|%)?$/.test(v) ? (/[a-z%]$/.test(v) ? v : v + 'px') : '');
-    return {
-      src: url.href,
-      width: size(width.trim()) || '350px',
-      height: size(height.trim()) || '470px'
-    };
-  }
-
-  // Returns { src } for a valid Spotify embed, or null.
-  function parseSpotify(value) {
-    const raw = (value || '').trim();
-    if (!raw) return null;
-
-    let src = raw;
-
-    if (raw.charAt(0) === '<') {
-      const doc = new DOMParser().parseFromString(raw, 'text/html');
-      const frame = doc.querySelector('iframe');
-      if (!frame) return null;
-      src = frame.getAttribute('src') || '';
-    }
-
-    let url;
-    try {
-      url = new URL(src, location.href);
-    } catch (e) {
-      return null;
-    }
-    const host = url.hostname.toLowerCase();
-    if (url.protocol !== 'https:' || host !== 'open.spotify.com') return null;
-    if (!url.pathname.startsWith('/embed/')) return null;
-
-    url.searchParams.delete('utm_source');
-    url.searchParams.delete('si');
-    return { src: url.href };
-  }
-
   // ---- Plain-text credits parser -------------------------------------------
   // Turns the contents of albums/<id>.txt into DOM nodes (textContent only, never
   // innerHTML). Structure is auto-detected:
@@ -299,6 +233,52 @@
     });
     return out;
   }
+
+  // Turns each item of the "Lista de temas" numbered list into a link that
+  // selects that track in the persistent player (without autoplay when paused).
+  function linkTrackList(scope, album, albumKey) {
+    if (!album || !Array.isArray(album.tracks) || !album.tracks.length) return;
+
+    const heading = Array.from(scope.querySelectorAll('.credits-heading'))
+      .find(h => /^lista de temas/i.test(h.textContent.trim()));
+    if (!heading) return;
+
+    let list = heading.nextElementSibling;
+    while (list && !(list.matches && list.matches('ol.credits-list'))) {
+      list = list.nextElementSibling;
+    }
+    if (!list) return;
+
+    Array.from(list.children).forEach((li, index) => {
+      if (index >= album.tracks.length) return;
+      const text = li.textContent.trim();
+      if (!text) return;
+
+      li.textContent = '';
+      const a = document.createElement('a');
+      a.className = 'track-link';
+      a.href = '#';
+      a.textContent = text;
+      a.setAttribute('data-track-index', String(index));
+      a.addEventListener('click', event => {
+        event.preventDefault();
+        if (window.CarlosPlayer && window.CarlosPlayer.playTrack) {
+          window.CarlosPlayer.playTrack(albumKey, index);
+        }
+      });
+      li.appendChild(a);
+    });
+  }
+
+  function render(albumId) {
+    destroy();
+    const token = ++renderToken;
+    const root = document.getElementById('album-root');
+    const data = window.albumsData || {};
+    const id = albumId;
+    const album = id && Object.prototype.hasOwnProperty.call(data, id) ? data[id] : null;
+    if (!root) return;
+    root.innerHTML = '';
 
   if (!album) {
     document.title = 'CARLOS / ÁLBUM NO ENCONTRADO';
@@ -389,6 +369,7 @@
       `M ${Math.round(a.x)} ${Math.round(a.y)} L ${Math.round(b.x)} ${Math.round(b.y)}`;
 
     const update = () => {
+      if (!root.isConnected) return;
       const origin = root.getBoundingClientRect();
       const n = nav.getBoundingClientRect();
       const t = titleBox.getBoundingClientRect();
@@ -403,78 +384,63 @@
       frame = requestAnimationFrame(() => { frame = null; update(); });
     };
 
+    let ro = null;
+    const onLoad = () => update();
+    const onResize = () => schedule();
     update();
-    window.addEventListener('load', update);
-    window.addEventListener('resize', schedule);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    window.addEventListener('load', onLoad);
+    window.addEventListener('resize', onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onLoad);
     if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(schedule);
+      ro = new ResizeObserver(schedule);
       ro.observe(root);
       ro.observe(document.body);
     }
     if (!cover.complete) cover.addEventListener('load', schedule, { once: true });
+    disposers.push(() => {
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('resize', onResize);
+      if (ro) ro.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    });
   }
 
-  // Players (right after the text, before videos and photos): Bandcamp and,
-  // optionally, Spotify side by side. Accepts pasted <iframe> embed code or a
-  // bare URL. Only src/width/height are read; no pasted HTML is inserted.
-  if (typeof album.bandcamp === 'string' || typeof album.spotify === 'string') {
+  // External listening links (Bandcamp, Spotify) and, for releases without
+  // local audio (Campo de espigas), a small Bandcamp player. Other albums play
+  // in the site-wide APlayer just before the footer.
+  const external = [];
+  if (album.bandcampUrl) external.push({ label: 'Bandcamp', href: album.bandcampUrl });
+  if (album.spotifyUrl) external.push({ label: 'Spotify', href: album.spotifyUrl });
+  const bandcampEmbed = album.bandcampEmbed && album.bandcampEmbed.trackId;
+  if (external.length || bandcampEmbed) {
     const s = section('Escuchar');
-    const players = el('div', 'players-row');
 
-    if (typeof album.bandcamp === 'string') {
-      const embed = parseBandcamp(album.bandcamp);
-      const frame = el('div', 'bandcamp-frame');
-      if (embed) {
-        const iframe = document.createElement('iframe');
-        iframe.src = embed.src;
-        iframe.title = `Bandcamp: ${fullTitle}`;
-        iframe.loading = 'lazy';
-        iframe.setAttribute('frameborder', '0');
-        iframe.setAttribute('seamless', '');
-        iframe.style.width = embed.width;
-        iframe.style.height = embed.height;
-        frame.appendChild(iframe);
-      } else {
-        frame.classList.add('bandcamp-empty');
-        frame.appendChild(el('span', '', 'Reproductor de Bandcamp próximamente'));
-      }
-      players.appendChild(frame);
+    if (bandcampEmbed) {
+      const wrap = el('div', 'album-bandcamp');
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://bandcamp.com/EmbeddedPlayer/track=${album.bandcampEmbed.trackId}/size=small/bgcol=086592/linkcol=ffffff/transparent=true/`;
+      iframe.style.border = '0';
+      iframe.style.width = '100%';
+      iframe.style.height = '42px';
+      iframe.setAttribute('seamless', '');
+      iframe.setAttribute('loading', 'lazy');
+      iframe.title = `Bandcamp: ${album.title}`;
+      wrap.appendChild(iframe);
+      s.appendChild(wrap);
     }
 
-    if (typeof album.spotify === 'string') {
-      const embed = parseSpotify(album.spotify);
-      const frame = el('div', 'bandcamp-frame spotify-frame');
-      if (album.spotifyBg) frame.style.backgroundColor = album.spotifyBg;
-      if (embed) {
-        // Spotify always renders the album artwork. This crop wrapper pushes the
-        // artwork out of view (68px) while keeping the title/controls, so the
-        // player looks consistent with the Bandcamp one (no cover art).
-        const crop = el('div', 'spotify-crop');
-        if (album.spotifyBg) crop.style.backgroundColor = album.spotifyBg;
-        const iframe = document.createElement('iframe');
-        iframe.src = embed.src;
-        iframe.title = `Spotify: ${fullTitle}`;
-        iframe.loading = 'lazy';
-        iframe.setAttribute('frameborder', '0');
-        iframe.setAttribute('allowfullscreen', '');
-        iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-        iframe.style.width = 'calc(100% + 68px)';
-        iframe.style.maxWidth = 'none';
-        iframe.style.marginLeft = '-68px';
-        iframe.style.height = '120px';
-        iframe.style.borderRadius = '0';
-        iframe.style.display = 'block';
-        crop.appendChild(iframe);
-        frame.appendChild(crop);
-      } else {
-        frame.classList.add('bandcamp-empty');
-        frame.appendChild(el('span', '', 'Reproductor de Spotify próximamente'));
-      }
-      players.appendChild(frame);
+    if (external.length) {
+      const row = el('div', 'listen-links');
+      external.forEach(item => {
+        const a = el('a', 'listen-link', item.label);
+        a.href = item.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        row.appendChild(a);
+      });
+      s.appendChild(row);
     }
 
-    s.appendChild(players);
     root.appendChild(s);
   }
 
@@ -494,13 +460,16 @@
         return res.text();
       })
       .then(text => {
+        if (token !== renderToken) return;
         if (!text.trim()) { s.remove(); return; }
         const body = el('div', 'credits-body');
         body.appendChild(parseCredits(text));
+        linkTrackList(body, album, id);
         s.appendChild(body);
         s.hidden = false;
       })
       .catch(() => {
+        if (token !== renderToken) return;
         s.appendChild(el('p', 'credits-block credits-missing', 'Texto no disponible.'));
         s.hidden = false;
       });
@@ -616,4 +585,19 @@
     s.appendChild(list);
     root.appendChild(s);
   }
+
+    // Update the persistent player with this album's playlist (if provided).
+    if (window.CarlosPlayer && window.CarlosPlayer.setAlbum) {
+      window.CarlosPlayer.setAlbum(id);
+    }
+  }
+
+  function destroy() {
+    renderToken++;
+    disposers.forEach(fn => { try { fn(); } catch (e) {} });
+    disposers = [];
+    document.documentElement.classList.remove('lb-open');
+  }
+
+  window.CarlosAlbum = { render, destroy };
 })();

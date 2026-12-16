@@ -30,11 +30,13 @@ class LinearConnector {
   }
   
   init() {
+    if (!this.svg || !this.nodeContainer) return;
     this.svg.setAttribute('width', window.innerWidth);
     this.svg.setAttribute('height', window.innerHeight);
-    
-    window.addEventListener('load', () => {
-      setTimeout(() => {
+
+    const run = () => {
+      this._renderTimeout = setTimeout(() => {
+        if (this.destroyed) return;
         if (this.config) {
           this.renderNodes();
           this.calculateLayout();
@@ -48,7 +50,10 @@ class LinearConnector {
         this.isInitialized = true;
         console.log('Connected gallery initialized');
       }, 100);
-    });
+    };
+
+    if (document.readyState === 'complete') run();
+    else window.addEventListener('load', run, { once: true });
   }
   
   hideLoadingIndicator() {
@@ -274,10 +279,10 @@ class LinearConnector {
             const wrap = document.createElement('div');
             wrap.className = 'feature-embed';
             const iframe = document.createElement('iframe');
-            iframe.src = `https://bandcamp.com/EmbeddedPlayer/${embedKind}=${embedId}/size=large/bgcol=086592/linkcol=ffffff/tracklist=false/artwork=none/`;
+            iframe.src = `https://bandcamp.com/EmbeddedPlayer/${embedKind}=${embedId}/size=small/bgcol=086592/linkcol=ffffff/transparent=true/`;
             iframe.style.border = '0';
             iframe.style.width = '100%';
-            iframe.style.height = '120px';
+            iframe.style.height = '42px';
             iframe.setAttribute('seamless', '');
             iframe.setAttribute('loading', 'lazy');
             iframe.title = `${nodeData.content || 'Bandcamp'} — Bandcamp`;
@@ -312,11 +317,12 @@ class LinearConnector {
 
         if (nodeData.embedType === 'bandcamp' && nodeData.trackId) {
           const iframe = document.createElement('iframe');
-          iframe.style.border = '2px solid white';
-          iframe.style.width = '350px';
+          iframe.style.border = '0';
+          iframe.style.width = '100%';
           iframe.style.maxWidth = '100%';
-          iframe.style.height = '442px';
-          iframe.src = `https://bandcamp.com/EmbeddedPlayer/track=${nodeData.trackId}/size=large/bgcol=ffffff/linkcol=63b2cc/tracklist=false/`;
+          iframe.style.height = '42px';
+          iframe.style.display = 'block';
+          iframe.src = `https://bandcamp.com/EmbeddedPlayer/track=${nodeData.trackId}/size=small/bgcol=086592/linkcol=ffffff/transparent=true/`;
           iframe.setAttribute('frameborder', '0');
           iframe.setAttribute('allow', 'autoplay');
           element.appendChild(iframe);
@@ -619,6 +625,7 @@ class LinearConnector {
         this.updateAllConnections();
       });
     };
+    this._refresh = refresh;
     
     this.nodeContainer.querySelectorAll('img').forEach(img => {
       if (!img.complete) img.addEventListener('load', refresh, { once: true });
@@ -629,25 +636,50 @@ class LinearConnector {
       const observer = new ResizeObserver(refresh);
       observer.observe(this.nodeContainer);
       this.nodes.forEach(node => observer.observe(node.element));
+      this._resizeObserver = observer;
     }
-    
-    window.addEventListener('resize', () => {
+
+    this._onResize = () => {
       if (this.resizeTimeout) {
         clearTimeout(this.resizeTimeout);
       }
-      
       this.resizeTimeout = setTimeout(() => {
+        if (this.destroyed) return;
         this.svg.setAttribute('width', window.innerWidth);
         this.svg.setAttribute('height', window.innerHeight);
         this.calculateLayout();
         this.applyLayout();
         this.updateAllConnections();
       }, 150);
-    });
+    };
+    window.addEventListener('resize', this._onResize);
+  }
+
+  destroy() {
+    this.destroyed = true;
+    if (this._renderTimeout) clearTimeout(this._renderTimeout);
+    if (this.resizeTimeout) clearTimeout(this.resizeTimeout);
+    if (this.refreshFrame) cancelAnimationFrame(this.refreshFrame);
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._resizeObserver) this._resizeObserver.disconnect();
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const connector = new LinearConnector();
-  window.linearConnector = connector;
-});
+// SPA-friendly API: router calls init(config) after swapping page content
+// and destroy() before leaving the gallery page.
+window.CarlosGallery = {
+  instance: null,
+  init(config) {
+    this.destroy();
+    this.instance = new LinearConnector(config || window.galleryConfig || null);
+    window.linearConnector = this.instance;
+    return this.instance;
+  },
+  destroy() {
+    if (this.instance) {
+      this.instance.destroy();
+      this.instance = null;
+    }
+    window.linearConnector = null;
+  }
+};

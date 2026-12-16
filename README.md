@@ -246,11 +246,22 @@ DEV/Carlos Casacuberta/
 ├── album.html       # Album detail page (album.html?id=<key>)
 ├── bio.html         # Bio + CV
 ├── proyectos.html   # Proyectos
-├── script.js        # Gallery logic
+├── script.js        # Gallery logic (window.CarlosGallery)
+├── bio.js           # Bio connectors (window.CarlosBio)
+├── album.js         # Album page renderer (window.CarlosAlbum)
+├── player.js        # Persistent APlayer (window.CarlosPlayer)
+├── router.js        # SPA navigation that keeps the player alive
+├── audio-config.js  # CARLOS_AUDIO_BASE (public base URL for the MP3s)
+├── albums-data.js   # Album metadata + tracks + external links
+├── vendor/aplayer/  # APlayer v1.10.1 (MIT)
 ├── styles.css       # Styling
 ├── .nojekyll        # Lets GitHub Pages serve files whose names start with "_"
 └── tools/           # Image build script
 ```
+
+The converted MP3s are generated into `audio-export/` (one level up, outside this repo) and uploaded to the
+audio host; they are not committed to the site. Upload its contents so the base URL in `audio-config.js`
+resolves to `.../audio/<album>/<track>.mp3`.
 
 ---
 
@@ -264,7 +275,7 @@ DEV/Carlos Casacuberta/
 
 ---
 
-*Last updated: March 2026*
+*Last updated: December 2026*
 
 ## Album pages (album.html)
 
@@ -272,7 +283,7 @@ Each album page is built from two places:
 
 | What | Where |
 |---|---|
-| Title, year, cover, Bandcamp/Spotify embeds, videos, photos, press | `albums-data.js` (one independent block per album) |
+| Title, year, cover, tracks (audio playlist), Bandcamp/Spotify links, videos, photos, press | `albums-data.js` (one independent block per album) |
 
 Albums reached from somewhere other than the Discos page can set `parent: 'inicio'`; the hero connector
 then starts at the Inicio button and the Discos nav link is hidden on that page.
@@ -304,11 +315,29 @@ Notes:
 - GitHub Pages may take a few minutes to show an edited file.
 - Optional in `albums-data.js`: `textFile: 'other/path.txt'` to use a different file, `textFile: false` to hide the section, or a short `text: ['paragraph']` array to show a short intro beside the cover.
 
+### Audio and the persistent player
+
+- `audio-config.js` sets `window.CARLOS_AUDIO_BASE` — the public base URL for the MP3s (with a trailing slash).
+- Each album in `albums-data.js` lists `tracks: [{ name, file }]`, where `file` is relative to that base
+  (e.g. `interbalnearia/01-cerca-de-nada.mp3`). `artist` for APlayer is the album title.
+- Albums without audio (currently `campo-de-espigas`) have no `tracks` and show only `bandcampUrl` / `spotifyUrl`.
+- `player.js` creates one APlayer immediately before the footer. It is sticky to the bottom and is never
+  destroyed during navigation, so playback continues while moving between album pages (and the rest of the site).
+  When entering another album while music is playing, the current track is kept at the top of the playlist and
+  the new album's tracks are appended. Playback is not automatic.
+- The playlist is collapsed by default; expand it with the list button in the player bar.
+- The cover art is hidden; APlayer is vendored in `vendor/aplayer/` (v1.10.1, MIT).
+- `router.js` swaps only `#page-content` (header + main) and updates history; the footer and the persistent
+  player stay in place. Every page still works as a normal direct URL. `galleryConfig` is extracted from the
+  fetched page and passed to `CarlosGallery.init()`; album pages call `CarlosAlbum.render(id)`.
+
 ### Adding an album
 
 1. Copy an album block in `albums-data.js` and give it a new key.
 2. Create `albums/<newkey>.txt`.
 3. Link to `album.html?id=<newkey>` from `albumes.html`.
+4. To add audio: convert the WAVs to MP3 (192 kbps, ID3 tags) into `audio-export/<key>/`, upload that folder
+   under the audio host, and add the `tracks` array to the album block. Without audio, add `bandcampUrl`/`spotifyUrl`.
 
 ### Photos and the lightbox
 
@@ -405,6 +434,6 @@ like it sits on cotton paper. It is a paint texture, not a filter: the stroke wi
   touches the frame. Bio nodes are opaque and sit above the connector overlay for the same reason.
 - `prefers-contrast: more` and print turn the grain off and restore solid white ink.
 
-Pages that include `grain.js`: `inicio.html`, `albumes.html`, `proyectos.html`, `bio.html`, `album.html`.
-`index.html` is only a redirect to `inicio.html` (GitHub Pages serves it at the site root), so there is a single
-home page to maintain.
+All content pages load the shared script set at the bottom (including `grain.js`, APlayer, `player.js` and
+`router.js`). `index.html` is only a redirect to `inicio.html` (GitHub Pages serves it at the site root), so there
+is a single home page to maintain.

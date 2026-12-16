@@ -449,7 +449,7 @@ body {
 /* Bandcamp player inside a feature node */
 .feature-embed {
   width: 100%;
-  max-width: 720px;
+  max-width: 500px;
   margin-top: 0.25rem;
 }
 
@@ -1297,84 +1297,138 @@ body.loaded .loading-indicator {
   }
 }
 
-/* Bandcamp embed on the album page */
-.bandcamp-frame {
-  display: inline-block;
-  max-width: 100%;
+/* Album external listening links (Bandcamp / Spotify) */
+.listen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.listen-link {
+  padding: 6px 14px;
   border: var(--border-width) solid var(--border-color);
   background: rgba(8, 101, 146, 0.85);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.listen-link:hover,
+.listen-link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.listen-link:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* Small Bandcamp player on album pages (e.g. Campo de espigas) */
+.album-bandcamp {
+  max-width: 500px;
+  margin-bottom: 0.9rem;
   line-height: 0;
 }
 
-.bandcamp-frame iframe {
-  display: block;
-  max-width: 100%;
-  border: 0;
-}
-
-/* Side-by-side players (Bandcamp + Spotify) */
-.players-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.players-row .bandcamp-frame {
-  flex: 1 1 320px;
-  min-width: 0;
-}
-
-.spotify-frame iframe {
+.album-bandcamp iframe {
   display: block;
   width: 100%;
   border: 0;
 }
 
-/* Spotify always includes cover art; crop it out so the player matches
-   the Bandcamp one (the iframe is shifted left inside this wrapper). */
-.spotify-crop {
-  position: relative;
+/* Persistent APlayer: sticky bar immediately before the footer */
+.persistent-player {
+  position: sticky;
+  bottom: 0;
+  z-index: 2000;
   width: 100%;
-  height: 120px;
+  background: var(--bg-primary);
+  border-top: var(--border-width) solid var(--border-color);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.persistent-player[hidden] {
+  display: none;
+}
+
+.persistent-player .aplayer {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
 }
 
-/* Cover the last few pixels of Spotify's artwork edge with the player colour */
-.spotify-crop::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 100%;
-  background: inherit;
-  z-index: 2;
-  pointer-events: none;
+/* Show each track's album cover in the play/pause area (blue fallback). */
+.persistent-player .aplayer-pic {
+  background-color: var(--bg-primary) !important;
 }
 
-@media (max-width: 640px) {
-  .players-row {
-    flex-direction: column;
-  }
-
-  .players-row .bandcamp-frame {
-    flex-basis: auto;
-    width: 100%;
-  }
+.persistent-player .aplayer .aplayer-info {
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
-.bandcamp-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(100%, 350px);
-  height: 120px;
-  padding: 0 1rem;
-  text-align: center;
-  line-height: 1.5;
-  font-size: 0.875rem;
-  opacity: 0.8;
+.persistent-player .aplayer .aplayer-info .aplayer-music .aplayer-title {
+  color: #fff;
+  font-size: 13px;
+}
+
+.persistent-player .aplayer .aplayer-info .aplayer-music .aplayer-author {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+}
+
+.persistent-player .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.persistent-player .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-loaded {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.persistent-player .aplayer .aplayer-info .aplayer-controller .aplayer-time {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.persistent-player .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path {
+  fill: rgba(255, 255, 255, 0.7);
+}
+
+.persistent-player .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon:hover path {
+  fill: #fff;
+}
+
+.persistent-player .aplayer .aplayer-list {
+  background: var(--bg-primary);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.persistent-player .aplayer .aplayer-list ol li {
+  border-top-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.persistent-player .aplayer .aplayer-list ol li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.persistent-player .aplayer .aplayer-list ol li.aplayer-list-light {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.persistent-player .aplayer .aplayer-list ol li .aplayer-list-index,
+.persistent-player .aplayer .aplayer-list ol li .aplayer-list-author {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.persistent-player .aplayer .aplayer-list ol::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 /* ==========================================================
@@ -1411,6 +1465,28 @@ body.loaded .loading-indicator {
 
 .credits-list li::marker {
   font-weight: 700;
+}
+
+/* Track names in "Lista de temas" are links to the persistent player */
+.credits-list .track-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.credits-list .track-link:hover,
+.credits-list .track-link:focus-visible {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+.credits-list .track-link:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
 }
 
 /* Film credits, shown after a film video */
@@ -1702,7 +1778,8 @@ html.ink-grain .feature-cover img,
 html.ink-grain .album-cover,
 html.ink-grain .album-title-box,
 html.ink-grain .photo-item,
-html.ink-grain .bandcamp-frame,
+html.ink-grain .listen-link,
+html.ink-grain .persistent-player,
 html.ink-grain .credits-song,
 html.ink-grain .bio-node,
 html.ink-grain .album-section,
@@ -1726,7 +1803,8 @@ html.ink-grain .feature-container:hover {
    border-image-width must follow, otherwise the texture is also painted where
    there is no border, inside the padding box, and the text appears to overlap it. */
 html.ink-grain .page-footer,
-html.ink-grain .album-section {
+html.ink-grain .album-section,
+html.ink-grain .persistent-player {
   border-image-width: var(--border-width) 0 0 0;
 }
 
@@ -1786,7 +1864,8 @@ html.ink-grain .bio-node::before {
   html.ink-grain .album-cover,
   html.ink-grain .album-title-box,
   html.ink-grain .photo-item,
-  html.ink-grain .bandcamp-frame,
+  html.ink-grain .listen-link,
+  html.ink-grain .persistent-player,
   html.ink-grain .credits-song,
   html.ink-grain .bio-node,
   html.ink-grain .album-section,
@@ -1818,7 +1897,8 @@ html.ink-grain .bio-node::before {
   html.ink-grain .album-cover,
   html.ink-grain .album-title-box,
   html.ink-grain .photo-item,
-  html.ink-grain .bandcamp-frame,
+  html.ink-grain .listen-link,
+  html.ink-grain .persistent-player,
   html.ink-grain .credits-song,
   html.ink-grain .bio-node,
   html.ink-grain .album-section,
