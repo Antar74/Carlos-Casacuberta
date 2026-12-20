@@ -527,18 +527,10 @@ body {
   max-width: min(96vw, 1000px);
 }
 
-/* Home portrait: pull it ~15% of the viewport to the left of the right column */
-@media (min-width: 768px) {
-  .node-item.home-portrait {
-    position: relative;
-    left: -15vw;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1199.98px) {
-  .node-item.home-portrait {
-    left: -6vw;
-  }
+/* Producción de Discos cards: as wide as the cover + the frame padding */
+.node-item.feature-container.is-card {
+  width: calc(clamp(180px, 26vw, 300px) + 2 * clamp(1.25rem, 3vw, 2rem) + 2 * var(--border-width));
+  max-width: min(96vw, calc(clamp(180px, 26vw, 300px) + 2 * clamp(1.25rem, 3vw, 2rem) + 2 * var(--border-width)));
 }
 
 .node-link {

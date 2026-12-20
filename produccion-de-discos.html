@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARLOS / PRODUCCIÓN DE DISCOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/aplayer/APlayer.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="page-content">
+  <header class="page-header">
+    <h1 class="site-title">Carlos Casacuberta / Producción de Discos</h1>
+    <nav class="header-nav">
+      <a href="inicio.html" class="nav-link" id="nav-inicio">Inicio</a>
+    </nav>
+  </header>
+  <main class="linear-gallery">
+    <section id="node-container" class="content-grid" aria-label="Producción de Discos">
+    </section>
+
+    <svg class="connections-svg" aria-hidden="true" focusable="false"></svg>
+
+    <div class="loading-indicator" aria-hidden="true">
+      <span class="loading-text">Loading gallery...</span>
+    </div>
+  </main>
+
+    </div>
+
+<footer class="page-footer">
+    <p class="footer-text">Montevideo 2026</p>
+    <nav class="footer-social" aria-label="Redes y contacto">
+      <a class="footer-icon" href="https://www.instagram.com/c_casacuberta/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+      </a>
+      <a class="footer-icon" href="https://www.facebook.com/carlos.casacuberta/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+      </a>
+      <a class="footer-icon" href="https://open.spotify.com/artist/1YzxqVqIQGXQRGSuXUainE" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      </a>
+      <a class="footer-icon" href="https://carloscasacuberta.bandcamp.com/" target="_blank" rel="noopener noreferrer" aria-label="Bandcamp" title="Bandcamp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
+      </a>
+      <a class="footer-icon" href="https://www.youtube.com/@ccasacuberta" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a class="footer-email" href="mailto:ccasacuberta@gmail.com">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5h20v14H2V5zm2 2v.5l8 5.3 8-5.3V7H4zm16 10V9.8l-8 5.3-8-5.3V17h16z"/></svg>
+        <span>ccasacuberta@gmail.com</span>
+      </a>
+    </nav>
+  </footer>
+
+  <script>
+    window.galleryConfig = {
+      nodes: [
+        { type: 'feature', id: 'node-0', featureClass: 'is-article is-card',
+          content: 'Frontera',
+          text: 'Jorge Drexler · 1999 · 39:44',
+          images: [
+            { src: './images/produccion/frontera.jpg', full: './images/produccion/frontera.jpg', alt: 'Tapa de Frontera', width: 640, height: 640 }
+          ],
+          links: [
+            { href: 'https://open.spotify.com/album/27QbRaPdlrK2nh1VIvMFNS', label: 'Spotify' }
+          ] },
+        { type: 'feature', id: 'node-1', featureClass: 'is-article is-card',
+          content: 'Sea',
+          text: 'Jorge Drexler · 2000 · 43:32',
+          images: [
+            { src: './images/produccion/sea.jpg', full: './images/produccion/sea.jpg', alt: 'Tapa de Sea', width: 640, height: 640 }
+          ],
+          links: [
+            { href: 'https://open.spotify.com/album/5MAlr4sv266fgE8qVQUeuO', label: 'Spotify' }
+          ] },
+        { type: 'feature', id: 'node-2', featureClass: 'is-article is-card',
+          content: 'Eco',
+          text: 'Jorge Drexler · 2005 · 41:56',
+          images: [
+            { src: './images/produccion/eco.jpg', full: './images/produccion/eco.jpg', alt: 'Tapa de Eco', width: 640, height: 635 }
+          ],
+          links: [
+            { href: 'https://open.spotify.com/album/5iy3qKctiZAsvb2ORx8vR7', label: 'Spotify' }
+          ] },
+        { type: 'feature', id: 'node-3', featureClass: 'is-article is-card',
+          content: 'Soy Sola',
+          text: 'Ana Prada · 2006 · 45:20',
+          images: [
+            { src: './images/produccion/soy-sola.jpg', full: './images/produccion/soy-sola.jpg', alt: 'Tapa de Soy Sola', width: 640, height: 640 }
+          ],
+          links: [
+            { href: 'https://open.spotify.com/album/2TFDOJE2Ixr6KAH2js6QCJ', label: 'Spotify' }
+          ] },
+        { type: 'feature', id: 'node-4', featureClass: 'is-article is-card',
+          content: 'Todos Estos Cables Rojos',
+          text: 'La Hermana Menor · 2007 · 1:08:00',
+          images: [
+            { src: './images/produccion/todos-estos-cables-rojos.jpg', full: './images/produccion/todos-estos-cables-rojos.jpg', alt: 'Tapa de Todos Estos Cables Rojos', width: 640, height: 640 }
+          ],
+          links: [
+            { href: 'https://open.spotify.com/album/3UWANSZ6uPUuRAIfGzgTLH', label: 'Spotify' }
+          ] }
+      ],
+      connections: [
+        { from: 'nav-inicio', to: 'node-0', fromAnchor: 'right', toAnchor: 'top-left' },
+        { from: 'node-0', to: 'node-1', fromAnchor: 'bottom', toAnchor: 'top' },
+        { from: 'node-1', to: 'node-2', fromAnchor: 'bottom', toAnchor: 'top' },
+        { from: 'node-2', to: 'node-3', fromAnchor: 'bottom', toAnchor: 'top' },
+        { from: 'node-3', to: 'node-4', fromAnchor: 'bottom', toAnchor: 'top' }
+      ],
+      layout: [
+        { row: 1, col: 1, colSpan: 3, alignSelf: 'center' },
+        { row: 2, col: 1, colSpan: 3, alignSelf: 'center' },
+        { row: 3, col: 1, colSpan: 3, alignSelf: 'center' },
+        { row: 4, col: 1, colSpan: 3, alignSelf: 'center' },
+        { row: 5, col: 1, colSpan: 3, alignSelf: 'center' }
+      ]
+    };
+  </script>
+  <script src="audio-config.js"></script>
+  <script src="albums-data.js"></script>
+  <script src="vendor/aplayer/APlayer.min.js"></script>
+  <script src="script.js"></script>
+  <script src="bio.js"></script>
+  <script src="album.js"></script>
+  <script src="player.js"></script>
+  <script src="grain.js"></script>
+  <script src="router.js"></script>
+</body>
+</html>

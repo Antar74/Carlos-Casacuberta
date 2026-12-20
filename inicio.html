@@ -58,34 +58,40 @@
           imageSmall: './images/carlos-casacuberta-2026-home-500.jpg',
           imageAlt: 'Retrato de Carlos Casacuberta, 2026',
           imageWidth: 770, imageHeight: 800,
-          imageCompact: true,
-          className: 'home-portrait' },
+          imageCompact: true },
         { type: 'text', content: 'Bio',                id: 'n1', link: 'bio.html' },
         // Hidden for now (restore this node, its connection and its layout entry together):
         // { type: 'text', content: 'Proyectos',          id: 'n2' },
         { type: 'text', content: 'Discos',              id: 'n3', link: 'albumes.html' },
+        { type: 'text', content: 'Contacto',            id: 'n6', link: 'contacto.html' },
         { type: 'text', content: 'Música para películas', id: 'n4', link: 'album.html?id=campo-de-espigas' },
-        { type: 'text', content: 'Música para artes visuales', id: 'n5', link: 'artes-visuales.html' }
+        { type: 'text', content: 'Música para artes visuales', id: 'n5', link: 'artes-visuales.html' },
+        { type: 'text', content: 'Producción de Discos', id: 'n7', link: 'produccion-de-discos.html' }
       ],
       connections: [
         { from: 'n0', to: 'n1', fromAnchor: 'bottom', toAnchor: 'top-left' },
         // { from: 'n0', to: 'n2', fromAnchor: 'bottom', toAnchor: 'top-right' },
         { from: 'n0', to: 'n3', fromAnchor: 'bottom', toAnchor: 'top-left' },
+        { from: 'n0', to: 'n6', fromAnchor: 'bottom', toAnchor: 'top-left' },
         { from: 'n0', to: 'n4', fromAnchor: 'bottom', toAnchor: 'top-right' },
-        { from: 'n0', to: 'n5', fromAnchor: 'bottom', toAnchor: 'top-left' }
+        { from: 'n0', to: 'n5', fromAnchor: 'bottom', toAnchor: 'top-right' },
+        { from: 'n0', to: 'n7', fromAnchor: 'bottom', toAnchor: 'top-right' }
       ],
       layout: [
-        { row: 1, col: 3, alignSelf: 'flex-end' },
-        { row: 2, col: 1, alignSelf: 'flex-start' },
-        // { row: 3, col: 3, alignSelf: 'flex-end' },   // Proyectos
+        { row: 1, col: 2, alignSelf: 'center' },
+        { row: 2, col: 1, alignSelf: 'center' },
         { row: 3, col: 1, alignSelf: 'center' },
-        { row: 3, col: 2, alignSelf: 'center' },
-        { row: 3, col: 3, alignSelf: 'flex-end' }
+        { row: 4, col: 1, alignSelf: 'center' },
+        { row: 2, col: 3, alignSelf: 'center' },
+        { row: 3, col: 3, alignSelf: 'center' },
+        { row: 4, col: 3, alignSelf: 'center' }
       ],
       layoutTablet: [
-        { row: 1, col: 2, alignSelf: 'center' },
-        { row: 2, col: 1, alignSelf: 'flex-start' },
+        { row: 1, col: 1, colSpan: 2, alignSelf: 'center' },
+        { row: 2, col: 1, alignSelf: 'center' },
         { row: 3, col: 1, alignSelf: 'center' },
+        { row: 4, col: 1, alignSelf: 'center' },
+        { row: 2, col: 2, alignSelf: 'center' },
         { row: 3, col: 2, alignSelf: 'center' },
         { row: 4, col: 2, alignSelf: 'center' }
       ]

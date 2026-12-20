@@ -260,9 +260,12 @@ DEV/Carlos Casacuberta/
 ├── albumes.html     # Discos (connected gallery)
 ├── peyote.html      # Peyote Asesino (feature node + website link)
 ├── artes-visuales.html # Música para artes visuales (feature nodes)
+├── produccion-de-discos.html # Producción de Discos (feature nodes, covers + Spotify links)
+├── contacto.html    # Contacto + Management
 ├── album.html       # Album detail page (album.html?id=<key>)
 ├── bio.html         # Bio + CV
 ├── proyectos.html   # Proyectos
+├── images/produccion/ # Covers for the produced albums
 ├── script.js        # Gallery logic (window.CarlosGallery)
 ├── bio.js           # Bio connectors (window.CarlosBio)
 ├── album.js         # Album page renderer (window.CarlosAlbum)
