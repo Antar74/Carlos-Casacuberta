@@ -144,29 +144,6 @@ body {
   transform: translateY(-1px);
 }
 
-.footer-email {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-email svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-}
-
-.footer-email:hover,
-.footer-email:focus-visible {
-  color: white;
-  text-decoration: underline;
-}
-
 @media (max-width: 640px) {
   .page-footer {
     flex-wrap: wrap;
