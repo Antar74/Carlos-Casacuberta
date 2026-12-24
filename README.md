@@ -238,6 +238,7 @@ window.galleryConfig = {
 | `imageWidth` / `imageHeight` | Recommended | Pixel size, reserves space so the layout does not jump |
 | `imageSizes` | No | `sizes` attribute for the desktop srcset (default `380px`) |
 | `imageCompact` | No | Shrinks the text-node portrait to ~85% of the node width (55% on phones) |
+| `imageFull` | No | Larger copy of `image` opened in the lightbox when the portrait is clicked |
 | `note` | No (videos) | Small clarification shown under a video player |
 | `filmCredits` | No | `'Label: value'` lines shown in a ?Cr?ditos de la pel?cula? section after the videos |
 
@@ -269,6 +270,7 @@ DEV/Carlos Casacuberta/
 ├── script.js        # Gallery logic (window.CarlosGallery)
 ├── bio.js           # Bio connectors (window.CarlosBio)
 ├── album.js         # Album page renderer (window.CarlosAlbum)
+├── lightbox.js      # Photo lightbox shared by album galleries and the home portrait (window.CarlosLightbox)
 ├── player.js        # Persistent APlayer (window.CarlosPlayer)
 ├── router.js        # SPA navigation that keeps the player alive
 ├── audio-config.js  # CARLOS_AUDIO_BASE (public base URL for the MP3s)
@@ -391,6 +393,9 @@ Clicking a photo opens it in a modal window built with the native `<dialog>` ele
 - `Esc`, the `×` button or a click on the dark backdrop closes it, returning focus to the photo you clicked;
 - on touch screens you can swipe left/right;
 - only the grid images load with the page; the large ones load when the lightbox opens (one ahead/behind preloaded).
+
+The lightbox code lives in `lightbox.js` (`window.CarlosLightbox.create(photos)`). The home portrait uses the same
+lightbox with a single photo (`imageFull` in the node config): no arrows or counter are shown, only the caption.
 
 ### Rebuilding the images
 

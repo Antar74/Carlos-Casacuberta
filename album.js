@@ -17,136 +17,6 @@
     return s;
   }
 
-  // ---- Lightbox ------------------------------------------------------------
-  // Native <dialog>: no library, native focus trap and Esc handling.
-  // Cycles through the album's photos with arrows, keyboard and swipe.
-  function createLightbox(photos) {
-    const total = photos.length;
-    const url = photo => photo.full || photo.src;
-
-    const dialog = el('dialog', 'lightbox');
-    dialog.setAttribute('aria-label', 'Galería de fotos');
-
-    const close = el('button', 'lb-close');
-    close.type = 'button';
-    close.setAttribute('aria-label', 'Cerrar');
-    close.textContent = '×';
-
-    const frame = el('div', 'lb-frame');
-    const img = el('img', 'lb-img');
-    img.decoding = 'async';
-
-    const prev = el('button', 'lb-nav lb-prev');
-    prev.type = 'button';
-    prev.setAttribute('aria-label', 'Foto anterior');
-    prev.textContent = '‹';
-
-    const next = el('button', 'lb-nav lb-next');
-    next.type = 'button';
-    next.setAttribute('aria-label', 'Foto siguiente');
-    next.textContent = '›';
-
-    const caption = el('p', 'lb-caption');
-    caption.setAttribute('aria-live', 'polite');
-    const count = el('span', 'lb-count');
-    const text = el('span', 'lb-text');
-
-    frame.appendChild(img);
-    frame.appendChild(prev);
-    frame.appendChild(next);
-    frame.appendChild(close);
-    caption.appendChild(count);
-    caption.appendChild(text);
-    dialog.appendChild(frame);
-    dialog.appendChild(caption);
-
-    let current = 0;
-    let opener = null;
-    const preloaded = new Set();
-
-    function preload(i) {
-      const photo = photos[(i + total) % total];
-      const src = url(photo);
-      if (preloaded.has(src)) return;
-      preloaded.add(src);
-      const scratch = new Image();
-      scratch.src = src;
-    }
-
-    function show(index) {
-      current = (index + total) % total;
-      const photo = photos[current];
-      img.src = url(photo);
-      img.alt = photo.alt || '';
-      if (photo.width > 0 && photo.height > 0) {
-        img.width = photo.width;
-        img.height = photo.height;
-      }
-      count.textContent = `${current + 1} / ${total}`;
-      text.textContent = photo.alt ? ` — ${photo.alt}` : '';
-      preload(current - 1);
-      preload(current + 1);
-    }
-
-    function open(index, trigger) {
-      opener = trigger || null;
-      if (typeof dialog.showModal !== 'function') {
-        window.open(url(photos[index]), '_blank', 'noopener');
-        return;
-      }
-      show(index);
-      dialog.showModal();
-      document.documentElement.classList.add('lb-open');
-    }
-
-    close.addEventListener('click', () => dialog.close());
-    prev.addEventListener('click', () => show(current - 1));
-    next.addEventListener('click', () => show(current + 1));
-
-    // Click on the backdrop (the dialog's own area) closes it
-    dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
-    });
-
-    dialog.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        show(current - 1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        show(current + 1);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        show(0);
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        show(total - 1);
-      }
-    });
-
-    dialog.addEventListener('close', () => {
-      document.documentElement.classList.remove('lb-open');
-      if (opener && document.contains(opener)) opener.focus();
-    });
-
-    // Swipe on touch / drag with the mouse
-    let startX = null;
-    frame.addEventListener('pointerdown', event => {
-      startX = event.clientX;
-    });
-    frame.addEventListener('pointerup', event => {
-      if (startX === null) return;
-      const dx = event.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 40) show(dx > 0 ? current - 1 : current + 1);
-    });
-    frame.addEventListener('pointercancel', () => {
-      startX = null;
-    });
-
-    return { dialog, open };
-  }
-
   // ---- Plain-text credits parser -------------------------------------------
   // Turns the contents of albums/<id>.txt into DOM nodes (textContent only, never
   // innerHTML). Structure is auto-detected:
@@ -517,11 +387,11 @@
     root.appendChild(s);
   }
 
-  // Related photos: each tile opens the lightbox (see createLightbox)
+  // Related photos: each tile opens the lightbox (see lightbox.js)
   if (album.gallery && album.gallery.length) {
     const s = section('Fotos');
     const grid = el('div', 'photo-grid');
-    const lightbox = createLightbox(album.gallery);
+    const lightbox = window.CarlosLightbox.create(album.gallery);
     const tiles = [];
 
     album.gallery.forEach((photo, index) => {

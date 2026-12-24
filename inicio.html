@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="vendor/aplayer/APlayer.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home-layout">
   <div id="page-content">
   <main class="linear-gallery">
     <section id="node-container" class="content-grid" aria-label="Linear image gallery with connections">
@@ -52,9 +52,11 @@
         { type: 'text', content: 'Carlos Casacuberta', id: 'n0',
           image: './images/carlos-casacuberta-2026-home-800.jpg',
           imageSmall: './images/carlos-casacuberta-2026-home-500.jpg',
+          imageFull: './images/carlos-casacuberta-2026-home-1600.jpg',
           imageAlt: 'Retrato de Carlos Casacuberta, 2026',
           imageWidth: 770, imageHeight: 800,
-          imageCompact: true },
+          imageCompact: true,
+          className: 'home-portrait' },
         { type: 'text', content: 'Bio',                id: 'n1', link: 'bio.html' },
         // Hidden for now (restore this node, its connection and its layout entry together):
         // { type: 'text', content: 'Proyectos',          id: 'n2' },
@@ -65,28 +67,28 @@
         { type: 'text', content: 'Producción de Discos', id: 'n7', link: 'produccion-de-discos.html' }
       ],
       connections: [
-        { from: 'n0', to: 'n1', fromAnchor: 'bottom', toAnchor: 'top-left' },
+        { from: 'n0', to: 'n1', fromAnchor: 'left', toAnchor: 'right' },
         // { from: 'n0', to: 'n2', fromAnchor: 'bottom', toAnchor: 'top-right' },
-        { from: 'n0', to: 'n3', fromAnchor: 'bottom', toAnchor: 'top-left' },
-        { from: 'n0', to: 'n6', fromAnchor: 'bottom', toAnchor: 'top-left' },
-        { from: 'n0', to: 'n4', fromAnchor: 'bottom', toAnchor: 'top-right' },
-        { from: 'n0', to: 'n5', fromAnchor: 'bottom', toAnchor: 'top-right' },
-        { from: 'n0', to: 'n7', fromAnchor: 'bottom', toAnchor: 'top-right' }
+        { from: 'n0', to: 'n3', fromAnchor: 'left', toAnchor: 'right' },
+        { from: 'n0', to: 'n6', fromAnchor: 'left', toAnchor: 'right' },
+        { from: 'n0', to: 'n4', fromAnchor: 'left', toAnchor: 'right' },
+        { from: 'n0', to: 'n5', fromAnchor: 'left', toAnchor: 'right' },
+        { from: 'n0', to: 'n7', fromAnchor: 'left', toAnchor: 'right' }
       ],
       layout: [
+        { row: 1, col: 3, alignSelf: 'center' },
+        { row: 1, col: 1, alignSelf: 'center' },
+        { row: 1, col: 1, alignSelf: 'center' },
+        { row: 1, col: 1, alignSelf: 'center' },
         { row: 1, col: 2, alignSelf: 'center' },
-        { row: 2, col: 1, alignSelf: 'center' },
-        { row: 3, col: 1, alignSelf: 'center' },
-        { row: 4, col: 1, alignSelf: 'center' },
-        { row: 2, col: 3, alignSelf: 'center' },
-        { row: 3, col: 3, alignSelf: 'center' },
-        { row: 4, col: 3, alignSelf: 'center' }
+        { row: 1, col: 2, alignSelf: 'center' },
+        { row: 1, col: 2, alignSelf: 'center' }
       ],
       layoutTablet: [
-        { row: 1, col: 1, colSpan: 2, alignSelf: 'center' },
-        { row: 2, col: 1, alignSelf: 'center' },
-        { row: 3, col: 1, alignSelf: 'center' },
-        { row: 4, col: 1, alignSelf: 'center' },
+        { row: 1, col: 2, alignSelf: 'center' },
+        { row: 1, col: 1, alignSelf: 'center' },
+        { row: 1, col: 1, alignSelf: 'center' },
+        { row: 1, col: 1, alignSelf: 'center' },
         { row: 2, col: 2, alignSelf: 'center' },
         { row: 3, col: 2, alignSelf: 'center' },
         { row: 4, col: 2, alignSelf: 'center' }
@@ -96,6 +98,7 @@
   <script src="audio-config.js"></script>
   <script src="albums-data.js"></script>
   <script src="vendor/aplayer/APlayer.min.js"></script>
+  <script src="lightbox.js"></script>
   <script src="script.js"></script>
   <script src="bio.js"></script>
   <script src="album.js"></script>

@@ -510,6 +510,40 @@ body {
   max-width: min(96vw, calc(clamp(180px, 26vw, 300px) + 2 * clamp(1.25rem, 3vw, 2rem) + 2 * var(--border-width)));
 }
 
+/* Home layout: all nodes left of the portrait, portrait at ~80% right */
+@media (min-width: 1200px) {
+  body.home-layout .node-item.home-portrait {
+    position: relative;
+    left: -0.5vw;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.home-layout .content-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 50px;
+  }
+
+  body.home-layout .node-item {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  body.home-layout .node-item.home-portrait {
+    max-width: 280px;
+    justify-self: end !important;
+  }
+
+  body.home-layout #n4,
+  body.home-layout #n5,
+  body.home-layout #n7 {
+    max-width: 280px;
+    justify-self: end !important;
+  }
+}
+
 .node-link {
   cursor: pointer;
   transition: color 0.3s ease;

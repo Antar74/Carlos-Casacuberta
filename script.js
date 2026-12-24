@@ -41,6 +41,7 @@ class LinearConnector {
           this.renderNodes();
           this.calculateLayout();
           this.applyLayout();
+          this.applyHomeLayout();
           this.createConnections();
         } else {
           this.createConnectionsLegacy();
@@ -84,7 +85,7 @@ class LinearConnector {
         if (nodeData.className) {
           nodeData.className.split(/\s+/).filter(Boolean).forEach(cls => element.classList.add(cls));
         }
-        if (!nodeData.link) {
+        if (!nodeData.link && !nodeData.imageFull) {
           element.setAttribute('tabindex', '0');
           element.setAttribute('role', 'region');
           element.setAttribute('aria-label', nodeData.content);
@@ -123,7 +124,29 @@ class LinearConnector {
           element.classList.add('has-image');
         }
 
+        let lightboxDialog = null;
+        if (imageEl && nodeData.imageFull && window.CarlosLightbox) {
+          const openPhoto = document.createElement('button');
+          openPhoto.type = 'button';
+          openPhoto.className = 'photo-open home-portrait-open';
+          openPhoto.setAttribute('aria-label', `Ampliar foto: ${nodeData.imageAlt || nodeData.content}`);
+
+          const lightbox = window.CarlosLightbox.create([{
+            src: nodeData.image,
+            full: nodeData.imageFull,
+            width: nodeData.imageWidth,
+            height: nodeData.imageHeight,
+            alt: nodeData.imageAlt || nodeData.content
+          }]);
+          openPhoto.addEventListener('click', () => lightbox.open(0, openPhoto));
+          lightboxDialog = lightbox.dialog;
+
+          openPhoto.appendChild(imageEl);
+          imageEl = openPhoto;
+        }
+
         if (imageEl) element.appendChild(imageEl);
+        if (lightboxDialog) element.appendChild(lightboxDialog);
         const p = document.createElement('p');
         p.className = 'description';
         p.textContent = nodeData.content;
@@ -484,6 +507,46 @@ class LinearConnector {
     }
   }
   
+  applyHomeLayout() {
+    const body = document.body;
+    if (!body || !body.classList.contains('home-layout')) return;
+
+    const find = id => this.nodes.find(n => n.id === id)?.element;
+    const photo = find('n0');
+    const left = ['n1', 'n3', 'n6'].map(find).filter(Boolean);
+    if (!photo || left.length !== 3) return;
+
+    const right = ['n4', 'n5', 'n7'].map(find).filter(Boolean);
+    [...left, ...right].forEach(el => { el.style.top = ''; });
+    if (window.innerWidth < 768) return;
+
+    const gap = 50;
+    const photoTop = photo.offsetTop;
+    const photoBottom = photoTop + photo.offsetHeight;
+
+    // Block A: top aligned with the portrait, evenly spaced
+    let topA = photoTop;
+    left.forEach(el => {
+      const currentTop = el.offsetTop;
+      el.style.position = 'relative';
+      el.style.top = `${Math.round(topA - currentTop)}px`;
+      topA += el.offsetHeight + gap;
+    });
+
+    // Block B on desktop: bottom aligned with the portrait, evenly spaced
+    if (window.innerWidth >= 1200) {
+      const totalB = right.reduce((sum, el) => sum + el.offsetHeight, 0) +
+        gap * Math.max(0, right.length - 1);
+      let topB = photoBottom - totalB;
+      right.forEach(el => {
+        const currentTop = el.offsetTop;
+        el.style.position = 'relative';
+        el.style.top = `${Math.round(topB - currentTop)}px`;
+        topB += el.offsetHeight + gap;
+      });
+    }
+  }
+
   findElementById(id) {
     const node = this.nodes.find(n => n.id === id);
     if (node) return node.element;
@@ -640,6 +703,7 @@ class LinearConnector {
       if (this.refreshFrame) return;
       this.refreshFrame = requestAnimationFrame(() => {
         this.refreshFrame = null;
+        this.applyHomeLayout();
         this.updateAllConnections();
       });
     };
@@ -667,6 +731,7 @@ class LinearConnector {
         this.svg.setAttribute('height', window.innerHeight);
         this.calculateLayout();
         this.applyLayout();
+        this.applyHomeLayout();
         this.updateAllConnections();
       }, 150);
     };
