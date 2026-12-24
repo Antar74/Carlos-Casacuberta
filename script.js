@@ -272,11 +272,6 @@ class LinearConnector {
             } else {
               figure.appendChild(img);
             }
-            if (item.caption) {
-              const caption = document.createElement('figcaption');
-              caption.textContent = item.caption;
-              figure.appendChild(caption);
-            }
             row.appendChild(figure);
           });
           element.appendChild(row);

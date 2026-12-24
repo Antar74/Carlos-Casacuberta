@@ -38,7 +38,6 @@
     const caption = el('p', 'lb-caption');
     caption.setAttribute('aria-live', 'polite');
     const count = el('span', 'lb-count');
-    const text = el('span', 'lb-text');
 
     frame.appendChild(img);
     if (total > 1) {
@@ -46,10 +45,11 @@
       frame.appendChild(next);
     }
     frame.appendChild(close);
-    caption.appendChild(count);
-    caption.appendChild(text);
     dialog.appendChild(frame);
-    dialog.appendChild(caption);
+    if (total > 1) {
+      caption.appendChild(count);
+      dialog.appendChild(caption);
+    }
 
     let current = 0;
     let opener = null;
@@ -74,8 +74,7 @@
         img.width = photo.width;
         img.height = photo.height;
       }
-      count.textContent = total > 1 ? `${current + 1} / ${total}` : '';
-      text.textContent = photo.alt ? (total > 1 ? ` — ${photo.alt}` : photo.alt) : '';
+      count.textContent = `${current + 1} / ${total}`;
       preload(current - 1);
       preload(current + 1);
     }

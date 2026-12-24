@@ -412,13 +412,6 @@ body {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.feature-cover figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  opacity: 0.85;
-}
-
 .feature-cover-link {
   display: block;
 }
@@ -1243,12 +1236,6 @@ body.loaded .loading-indicator {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.bio-figure figcaption {
-  margin-top: 8px;
-  font-size: 0.8rem;
-  opacity: 0.8;
 }
 
 .bio-figure-small {

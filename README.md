@@ -226,7 +226,7 @@ window.galleryConfig = {
 | `link` | No | Makes a text or image node a link |
 | `large` | No (text) | Renders a larger text/link node |
 | `text` | No (feature) | Intro paragraph (string or array of paragraphs) |
-| `images` | No (feature) | `[{ src, full, alt, caption, width, height }]` images shown in a row (`full` opens in a new tab) |
+| `images` | No (feature) | `[{ src, full, alt, width, height }]` images shown in a row (`full` opens in a new tab) |
 | `links` | No (feature) | `[{ href, label }]` row of boxed links (Bandcamp, official site...) |
 | `featureClass` | No (feature) | Extra CSS classes, e.g. `is-article` for long left-aligned texts |
 | `colSpan` | No (layout) | Number of grid columns the node spans |
@@ -385,7 +385,7 @@ gallery: [
 | `src` | Image shown in the gallery grid (`-800.jpg`) |
 | `full` | Large image opened in the lightbox (`-2400.jpg`). Leave it out if the original is small; `src` is then used |
 | `width`, `height` | Pixel size of the grid image. They keep the layout from jumping while photos load |
-| `alt` | Describes the photo. Also shown as the lightbox caption |
+| `alt` | Describes the photo (screen readers only; no visible caption is shown) |
 
 Clicking a photo opens it in a modal window built with the native `<dialog>` element (no library):
 - arrows on both sides, plus `←` / `→` keys, cycle through the album (it wraps around);
@@ -395,7 +395,8 @@ Clicking a photo opens it in a modal window built with the native `<dialog>` ele
 - only the grid images load with the page; the large ones load when the lightbox opens (one ahead/behind preloaded).
 
 The lightbox code lives in `lightbox.js` (`window.CarlosLightbox.create(photos)`). The home portrait uses the same
-lightbox with a single photo (`imageFull` in the node config): no arrows or counter are shown, only the caption.
+lightbox with a single photo (`imageFull` in the node config): no arrows, counter or caption are shown.
+Photos have no visible captions or subtitles anywhere on the site; `alt` text is kept for accessibility.
 
 ### Rebuilding the images
 
