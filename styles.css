@@ -7,7 +7,7 @@
   --font-mono: 'JetBrains Mono', monospace;
   --border-width: 2px;
   --line-width: 2px;
-  --line-color: #ffffff;
+  --line-color: #ffffff; 
   
   /* Responsive spacing using clamp() */
   --spacing-unit: clamp(1rem, 3vw, 2rem);

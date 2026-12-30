@@ -2,7 +2,7 @@
 
 A flexible gallery system where nodes (text or images) are connected by animated lines. Fully responsive and configurable.
 
----
+--- 
 
 ## Quick Start
 

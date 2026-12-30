@@ -1,6 +1,6 @@
 // Photo lightbox shared by album galleries and the home portrait.
 // Native <dialog>: no library, native focus trap and Esc handling.
-// Cycles through the photos with arrows, keyboard and swipe.
+// Cycles through the photos with arrows, keyboard and swipe. 
 (function () {
   function el(tag, className, text) {
     const node = document.createElement(tag);

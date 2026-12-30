@@ -10,7 +10,7 @@ function addNodeHitArea(element, link, label) {
   a.href = link;
   if (/^https?:\/\//.test(link)) {
     a.target = '_blank';
-    a.rel = 'noopener noreferrer';
+    a.rel = 'noopener noreferrer'; 
   }
   if (label) a.setAttribute('aria-label', label);
   element.appendChild(a);
