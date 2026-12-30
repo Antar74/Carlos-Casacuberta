@@ -9,7 +9,9 @@
     return node;
   }
 
-  function createLightbox(photos) {
+  function createLightbox(photos, options) {
+    const settings = options || {};
+    const credit = settings.credit || 'Matilde Campodónico';
     const total = photos.length;
     const url = photo => photo.full || photo.src;
 
@@ -38,6 +40,11 @@
     const caption = el('p', 'lb-caption');
     caption.setAttribute('aria-live', 'polite');
     const count = el('span', 'lb-count');
+    const creditEl = el('span', 'lb-credit');
+    const copyright = el('span', 'lb-copyright', '©');
+    copyright.setAttribute('aria-hidden', 'true');
+    creditEl.appendChild(copyright);
+    creditEl.appendChild(document.createTextNode(' ' + credit));
 
     frame.appendChild(img);
     if (total > 1) {
@@ -46,10 +53,9 @@
     }
     frame.appendChild(close);
     dialog.appendChild(frame);
-    if (total > 1) {
-      caption.appendChild(count);
-      dialog.appendChild(caption);
-    }
+    if (total > 1) caption.appendChild(count);
+    caption.appendChild(creditEl);
+    dialog.appendChild(caption);
 
     let current = 0;
     let opener = null;
@@ -74,7 +80,7 @@
         img.width = photo.width;
         img.height = photo.height;
       }
-      count.textContent = `${current + 1} / ${total}`;
+      if (total > 1) count.textContent = `${current + 1} / ${total}`;
       preload(current - 1);
       preload(current + 1);
     }

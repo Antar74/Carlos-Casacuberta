@@ -226,7 +226,7 @@ window.galleryConfig = {
 | `link` | No | Makes a text or image node a link |
 | `large` | No (text) | Renders a larger text/link node |
 | `text` | No (feature) | Intro paragraph (string or array of paragraphs) |
-| `images` | No (feature) | `[{ src, full, alt, width, height }]` images shown in a row (`full` opens in a new tab) |
+| `images` | No (feature) | `[{ src, alt, width, height }]` images shown in a row (static, not clickable) |
 | `links` | No (feature) | `[{ href, label }]` row of boxed links (Bandcamp, official site...) |
 | `featureClass` | No (feature) | Extra CSS classes, e.g. `is-article` for long left-aligned texts |
 | `colSpan` | No (layout) | Number of grid columns the node spans |
@@ -238,7 +238,7 @@ window.galleryConfig = {
 | `imageWidth` / `imageHeight` | Recommended | Pixel size, reserves space so the layout does not jump |
 | `imageSizes` | No | `sizes` attribute for the desktop srcset (default `380px`) |
 | `imageCompact` | No | Shrinks the text-node portrait to ~85% of the node width (55% on phones) |
-| `imageFull` | No | Larger copy of `image` opened in the lightbox when the portrait is clicked |
+| `imageFull` | No | Larger copy of `image` opened in the lightbox when the portrait is clicked (with the © Matilde Campodónico credit) |
 | `note` | No (videos) | Small clarification shown under a video player |
 | `filmCredits` | No | `'Label: value'` lines shown in a ?Cr?ditos de la pel?cula? section after the videos |
 
@@ -394,9 +394,13 @@ Clicking a photo opens it in a modal window built with the native `<dialog>` ele
 - on touch screens you can swipe left/right;
 - only the grid images load with the page; the large ones load when the lightbox opens (one ahead/behind preloaded).
 
-The lightbox code lives in `lightbox.js` (`window.CarlosLightbox.create(photos)`). The home portrait uses the same
-lightbox with a single photo (`imageFull` in the node config): no arrows, counter or caption are shown.
+The lightbox code lives in `lightbox.js` (`window.CarlosLightbox.create(photos, { credit })`). The footer under
+the image shows the credit `© Matilde Campodónico` (option overrides the default name) and, in multi-photo
+galleries, the current/total counter (`1 / 3`). The home portrait uses the same lightbox with a single photo
+(`imageFull` in the node config): no arrows or counter, only the credit.
 Photos have no visible captions or subtitles anywhere on the site; `alt` text is kept for accessibility.
+Only the album gallery photos and the home portrait expand on click. Every other image is static (no link,
+pointer cursor or hover effect).
 
 ### Rebuilding the images
 

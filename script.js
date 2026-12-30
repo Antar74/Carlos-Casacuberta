@@ -261,17 +261,7 @@ class LinearConnector {
               img.width = item.width;
               img.height = item.height;
             }
-            if (item.full) {
-              const a = document.createElement('a');
-              a.className = 'feature-cover-link';
-              a.href = item.full;
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-              a.appendChild(img);
-              figure.appendChild(a);
-            } else {
-              figure.appendChild(img);
-            }
+            figure.appendChild(img);
             row.appendChild(figure);
           });
           element.appendChild(row);

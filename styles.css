@@ -243,7 +243,7 @@ body {
   overflow: hidden;
 }
 
-.image-container:hover, .text-container:hover {
+.text-container:hover {
   transform: translateY(-2px) scale(1.01);
   box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.9);
@@ -272,6 +272,13 @@ body {
 
 .node-item.is-linked {
   cursor: pointer;
+}
+
+/* Cover images link to their album but never expand: no pointer or hover cue */
+.image-container.is-linked,
+.image-container.is-linked .node-hitarea,
+.bio-figure a {
+  cursor: default;
 }
 
 .node-item.is-linked:hover .description {
@@ -364,13 +371,6 @@ body {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.feature-container:hover {
-  transform: translateY(-2px) scale(1.005);
-  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.9);
-  background: rgba(8, 101, 146, 0.95);
-}
-
 .feature-container:focus-within {
   outline: 3px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
@@ -410,10 +410,6 @@ body {
   height: auto;
   border: var(--border-width) solid var(--border-color);
   background: rgba(255, 255, 255, 0.05);
-}
-
-.feature-cover-link {
-  display: block;
 }
 
 /* Bandcamp player inside a feature node */
@@ -1657,6 +1653,11 @@ html.lb-open {
 }
 
 .lb-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
   max-width: 94vw;
   margin: 10px 0 0;
   font-size: 0.8rem;
@@ -1668,6 +1669,17 @@ html.lb-open {
 .lb-count {
   font-weight: 700;
   color: var(--text-primary);
+}
+
+.lb-credit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.lb-copyright {
+  font-size: 1.05em;
+  line-height: 1;
 }
 
 @media (max-width: 480px) {
@@ -1764,10 +1776,8 @@ html.ink-grain .lb-close {
 }
 
 /* Hover keeps the existing 10% dimming (border-image ignores border-color) */
-html.ink-grain .image-container:hover,
 html.ink-grain .text-container:hover,
-html.ink-grain .mixed-container:hover,
-html.ink-grain .feature-container:hover {
+html.ink-grain .mixed-container:hover {
   border-image-source: url("images/ink-grain-dim.png");
 }
 
